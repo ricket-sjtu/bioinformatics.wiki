@@ -38,15 +38,28 @@
 12. Sleuth
 
 ## 4. WORKFLOW
+
+### 4.0 PREPROCESSING
+- FastQC
+- Trimmomatic
+- Cutadapt
+
 ### 4.1 tuxedo
 - tophat2 + cufflinks + cuffdiff
 - hisat2 - Stringtie - ballgown
-- bowtie2 + rsem
+- bowtie2 + rsem + edgeR
 
 ### 4.2 Genome/transcriptome datasets
 - [Homo_sapiens genome](ftp://ftp.ensembl.org/pub/release-90/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna_sm.toplevel.fa.gz)
 - [Homo_sapiens transcriptome](ftp://ftp.ensembl.org/pub/release-90/gtf/homo_sapiens/Homo_sapiens.GRCh38.90.gtf.gz)
+- Build index
+- Gapped Alignment
+- Estimation of the abundance
+- Differential expression analysis
+- Enrichment analysis 
 
 ### 4.3 RNA-seq data
 - [GEO](https://www.ncbi.nlm.nih.gov/geo)
 - [SRA](https://www.ncbi.nlm.nih.gov/sra)
+- Download the data: `prefetch -v SRR3126346`; `ascp`
+- `$ASPERA/bin/ascp -i /root/.aspera/connect/etc/asperaweb_id_dsa.putty -pQTk1 -l 300m dbtest@sra-download.ncbi.nlm.nih.gov:data/sracloud/srapub/SRR3126346 /root/ncbi/public/sra/SRR3126346.sra`
