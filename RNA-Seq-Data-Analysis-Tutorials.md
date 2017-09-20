@@ -1,5 +1,14 @@
 
 ## 1. ALIGNMENT: Short read mapping
+
+### 1.1 algorithms
+- 
+- HASH-based
+- Burrows-Wheeler-Transform (BWT)-based
+- FM-index
+- Graph FM-index
+
+### 1.2 tools
 1. Bowtie2
 2. TopHat2
 3. HISAT2
