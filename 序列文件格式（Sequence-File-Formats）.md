@@ -118,6 +118,7 @@
           </tr>
         </tbody>
       </table>
+
 ### 1.2 Column 9
 #### Mandatory `key:value` pairs
       <table class="zebra-table" summary="Madatory fields and their format in the 9th column of GTF">
@@ -227,7 +228,7 @@
 
 #### Optional fields
 
-      <table class="zebra-table" summary="Optional fields and their format in the 9th column of GTF">
+      <table class="zebra-table">
         <thead>
           <tr>
             <th>
