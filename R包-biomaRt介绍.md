@@ -1,4 +1,13 @@
 
+## 关于biomaRt
+- `mart`: is and object of class Mart, which is created by the `useMart` function.
+  * `host`: the host (URI) to host the service
+  * `biomart`: marts of the different versions
+  * `dataset`: the data for different organisms
+- `filters`: is a vector of filters that one will use as input to the query
+- `values`: a vector of values for the filters. In case multiple filters are in use, the values argument requires a list of values where each position in the list corresponds to the position of the filters in the filters argument
+- `attributes`: is a vector of attributes that one wants to retrieve (= the output of the query
+
 ## 1. 安装
 ```
 source("http://bioconductor.org/biocLite.R")
