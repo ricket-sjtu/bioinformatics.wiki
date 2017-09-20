@@ -48,11 +48,39 @@ my_entrez_gene <- getBM(mart = ensembl,
                         attributes = 'entrezgene')
  
 my_ucsc_gene <- getBM(mart = ensembl,
-                 filters = 'chromosome_name', values = my_chr,
-                 attributes = 'ucsc')
+                   filters = 'chromosome_name', values = my_chr,
+                   attributes = 'ucsc')
  
 my_ensembl_gene_id <- getBM(mart = ensembl,
-                            filters = 'chromosome_name', values = my_chr,
-                            attributes = 'ensembl_gene_id')
+                 filters = 'chromosome_name', values = my_chr,
+                 attributes = 'ensembl_gene_id')
+
+my_annotation <- getBM(mart = ensembl,
+                       filters = 'chromosome_name', values = my_chr,
+                       attributes = c('ucsc', 'ensembl_gene_id', 'refseq_mrna', 'entrezgene'))
+```
+
+```
+mark_na <- function(x, ...){
+               ret <- sapply(list(...), is.na)
+               ret <- gsub(pattern=FALSE, replacement=x, x=ret)
+               ret <- gsub(pattern=TRUE, replacement=NA, x=ret)
+}
+
+my_venn <- my_annotation
+for (i in 1:dim(my_annotation)[1]){
+         my_venn[i,] <- mark_na(row.names(my_annotation)[i], my_annotation[i,])
+}
+
+my_venn_ucsc <- as.vector(na.omit(my_venn[, 1]))
+my_venn_ensembl <- as.vector(na.omit(my_venn[, 2]))
+my_venn_refseq <- as.vector(na.omit(my_venn[, 3]))
+my_venn_entrez <- as.vector(na.omit(my_venn[, 4]))
+library(gplots)
+VennList <- list(UCSC = my_venn_ucsc,
+               Ensembl = my_venn_ensembl,
+               RefSeq = my_venn_refseq,
+               Entrez = my_venn_entrez)
+venn(VennList)
 ```
 
