@@ -2,7 +2,7 @@
 ## 1. TAB-separated GTF files
 
 ### 1.1 Columns
- <table class="zebra-table" summary="TAB-separated standard GTF columns">
+ <table>
         <thead>
           <tr>
             <th>
@@ -121,7 +121,7 @@
 
 ### 1.2 Column 9
 #### Mandatory `key:value` pairs
-      <table class="zebra-table" summary="Madatory fields and their format in the 9th column of GTF">
+      <table>
         <thead>
           <tr>
             <th>
@@ -228,7 +228,7 @@
 
 #### Optional fields
 
-      <table class="zebra-table">
+      <table>
         <thead>
           <tr>
             <th>
