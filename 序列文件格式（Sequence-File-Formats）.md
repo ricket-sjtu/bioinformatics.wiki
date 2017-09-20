@@ -226,6 +226,7 @@
       </table> 
 
 #### Optional fields
+
       <table class="zebra-table" summary="Optional fields and their format in the 9th column of GTF">
         <thead>
           <tr>
