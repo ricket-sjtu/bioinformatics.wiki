@@ -88,4 +88,35 @@ $ samtools view abc.bam scaffold1:30000-100000 $gt; scaffold1_30k-100k.sam
 7. 根据fasta文件模板，将 header 加入到 sam 或 bam 文件中
 $ samtools view -T genome.fasta -h scaffold1.sam > scaffold1.h.sam
 ```
-## 2. 
+## 2. `samtools sort`
+```
+Usage: samtools sort [options...] [in.bam]
+Options:
+  -l INT     Set compression level, from 0 (uncompressed) to 9 (best)
+             设置压缩比，从0（不压缩）到9（最大压缩）
+  -m INT     Set maximum memory per thread; suffix K/M/G recognized [768M]
+             设置每个线程能使用的最大内存（单位为K/M/G）
+  -n         Sort by read name
+             按照read名进行排序，默认按照参考序列的名字顺序和坐标排序
+  -o FILE    Write final output to FILE rather than standard output
+             将结果写到文件FILE中
+  -T PREFIX  Write temporary files to PREFIX.nnnn.bam
+             指定生成临时文件的前缀
+      --input-fmt-option OPT[=VAL]
+               Specify a single input file format option in the form
+               of OPTION or OPTION=VALUE
+              指定每个输入文件的格式
+  -O, --output-fmt FORMAT[,OPT[=VAL]]...
+               Specify output format (SAM, BAM, CRAM)
+               指定输出格式（SAM/BAM/CRAM）
+      --output-fmt-option OPT[=VAL]
+               Specify a single output file format option in the form
+               of OPTION or OPTION=VALUE
+               指定每个输出文件的格式
+      --reference FILE
+               Reference sequence FASTA FILE [null]
+               参考序列FASTA文件
+  -@, --threads INT
+               Number of additional threads to use [0]
+               指定线程数
+```
