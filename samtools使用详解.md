@@ -64,7 +64,7 @@ Options: -b       output BAM
                   用于采样的模板的比例，整数部分作为seed，如1234.60表示的是采样比例是0.60，而seed=1234
          -?       longer help
 ```
-#### 示例
+#### $\S$示例
 ```
 1. 将sam文件转换成bam文件
 $ samtools view -bS abc.sam > abc.bam
