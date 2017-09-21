@@ -228,3 +228,131 @@ $ samtools flagstat example.bam
 243047 + 0 with mate mapped to a different chr (mapQ>=5)
 #同上一个，只是其中比对质量>=5的reads的数量
 ```
+
+6. `samtools depth`
+```
+Usage: samtools depth [options] in1.bam [in2.bam [...]]
+Options:
+   -a                  output all positions (including zero depth)
+                       输出包括测序深度为0的所有位点
+   -a -a (or -aa)      output absolutely all positions, including unused ref. sequences
+                       输出包含一直未用的参考序列
+   -b <bed>            list of positions or regions
+                       包含位点或区域的列表文件
+   -f <list>           list of input BAM filenames, one per line [null]
+                       输入BAM文件列表，每行一个
+   -l <int>            read length threshold (ignore reads shorter than <int>) [0]
+                       读长的阈值（忽略短于该长度的read）
+   -d/-m <int>         maximum coverage depth [8000]
+                       最大深度
+   -q <int>            base quality threshold [0]
+                       设置纳入计算的最小测序质量分值阈值
+   -Q <int>            mapping quality threshold [0]
+                       比对质量分值的阈值
+   -r <chr:from-to>    region
+                       设置需要计算的区域
+      --input-fmt-option OPT[=VAL]
+               Specify a single input file format option in the form
+               of OPTION or OPTION=VALUE
+               输入文件格式
+      --reference FILE
+               Reference sequence FASTA FILE [null]
+               参考序列FASTA文件
+
+The output is a simple tab-separated table with three columns: reference name,
+position, and coverage depth.  Note that positions with zero coverage may be
+omitted by default; see the -a option
+```
+
+7. `samtools mpileup`
+```
+Usage: samtools mpileup [options] in1.bam [in2.bam [...]]
+
+Input options (输入选项):
+  -6, --illumina1.3+      quality is in the Illumina-1.3+ encoding
+                          质量分值采用Illumina-1.3+编码
+  -A, --count-orphans     do not discard anomalous read pairs
+                          保留没有正常匹配的read对
+  -b, --bam-list FILE     list of input BAM filenames, one per line
+                          输入BAM文件的列表，每行一个
+  -B, --no-BAQ            disable BAQ (per-Base Alignment Quality)
+                          不计算单碱基比对质量分值
+  -C, --adjust-MQ INT     adjust mapping quality; recommended:50, disable:0 [0]
+                          校正比对质量
+  -d, --max-depth INT     max per-file depth; avoids excessive memory usage [250]
+                          每个文件的最大深度
+  -E, --redo-BAQ          recalculate BAQ on the fly, ignore existing BQs
+                          重新计算BAQ
+  -f, --fasta-ref FILE    faidx indexed reference sequence file
+                          用samtools faidx建立过索引的参考序列文件
+  -G, --exclude-RG FILE   exclude read groups listed in FILE
+                          排除所有包含在FILE中的RG
+  -l, --positions FILE    skip unlisted positions (chr pos) or regions (BED)
+                          排除没有包含在FILE中的位置（chr pos）和区域（BED文件）
+  -q, --min-MQ INT        skip alignments with mapQ smaller than INT [0]
+                          忽略mapQ小于INT的比对结果
+  -Q, --min-BQ INT        skip bases with baseQ/BAQ smaller than INT [13]
+                          忽略BAQ小于该阈值的碱基
+  -r, --region REG        region in which pileup is generated
+                          只分析该区域
+  -R, --ignore-RG         ignore RG tags (one BAM = one sample)
+                          忽略RG标记
+  --rf, --incl-flags STR|INT  required flags: skip reads with mask bits unset []
+                          只包含FLAG已经标记的结果
+  --ff, --excl-flags STR|INT  filter flags: skip reads with mask bits set
+                                            [UNMAP,SECONDARY,QCFAIL,DUP]
+                          忽略FLAG被标记的结果
+  -x, --ignore-overlaps   disable read-pair overlap detection
+                          不检查read pair的overlap
+
+Output options（输出选型）:
+  -o, --output FILE       write output to FILE [standard output]
+                          输出文件
+  -g, --BCF               generate genotype likelihoods in BCF format
+                          输出文件格式为BCF
+  -v, --VCF               generate genotype likelihoods in VCF format
+                          输出文件格式为VCF
+
+Output options for mpileup format (without -g/-v):
+  -O, --output-BP         output base positions on reads
+                          输出reads中的碱基位置信息
+  -s, --output-MQ         output mapping quality
+                          输出mapping质量分值
+  -a                      output all positions (including zero depth)
+                          输出所有位点
+  -a -a (or -aa)          output absolutely all positions, including unused ref. sequences
+                          输出所有位点，包含未比对的参考序列
+
+Output options for genotype likelihoods (when -g/-v is used):
+  -t, --output-tags LIST  optional tags to output:
+               DP,AD,ADF,ADR,SP,INFO/AD,INFO/ADF,INFO/ADR []
+               输出哪些可选标签
+  -u, --uncompressed      generate uncompressed VCF/BCF output
+               结果不压缩
+
+SNP/INDEL genotype likelihoods options (effective with -g/-v):
+  -e, --ext-prob INT      Phred-scaled gap extension seq error probability [20]
+                          空位延伸的测序错误概率用Phred分数表示，不能大于20
+  -F, --gap-frac FLOAT    minimum fraction of gapped reads [0.002]
+                          空位reads的最小比例
+  -h, --tandem-qual INT   coefficient for homopolymer errors [100]
+                          
+  -I, --skip-indels       do not perform indel calling
+                          不call INDEL
+  -L, --max-idepth INT    maximum per-file depth for INDEL calling [250]
+                          进行INDEL calling的单文件最大深度
+  -m, --min-ireads INT    minimum number gapped reads for indel candidates [1]
+                          最少需要多少条gapped reads才能作为候选的INDEL
+  -o, --open-prob INT     Phred-scaled gap open seq error probability [40]
+                          可作为gap open候选的测序错误分值的最大分值
+  -p, --per-sample-mF     apply -m and -F per-sample for increased sensitivity
+                          同时设置-m和-F以提高结果的敏感性
+  -P, --platforms STR     comma separated list of platforms for indels [all]
+      --input-fmt-option OPT[=VAL]
+               Specify a single input file format option in the form
+               of OPTION or OPT=VALUE
+      --reference FILE
+               Reference sequence FASTA FILE [null]
+
+Notes: Assuming diploid individuals.假定是二倍体
+```
