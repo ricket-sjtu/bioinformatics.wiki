@@ -172,3 +172,59 @@ Options:
                Number of additional threads to use [0]
                设置线程数
 ```
+
+## 4. `samtools index`
+```
+Usage: samtools index [-bc] [-m INT] <in.bam> [out.index]
+Options:
+  -b       Generate BAI-format index for BAM files [default]
+           为BAM文件创建bai索引
+  -c       Generate CSI-format index for BAM files
+           为BAM文件创建csi索引
+  -m INT   Set minimum interval size for CSI indices to 2^INT [14]
+           设置CSI索引的最小区间大小
+  -@ INT   Sets the number of threads [none]
+           设置线程数
+```
+
+## 5. `samtools faidx`
+```
+Usage: samtools faidx <file.fa|file.fa.gz> [<reg> [...]]
+```
+
+## 6. `samtools flagstat`
+```
+Usage: samtools flagstat [options] <in.bam>
+      --input-fmt-option OPT[=VAL]
+               Specify a single input file format option in the form
+               of OPTION or OPTION=VALUE
+               指定输入文件格式
+  -@, --threads INT
+               Number of additional threads to use [0]
+               设置线程数
+```
+#### $\S$示例
+```
+$ samtools flagstat example.bam
+11945742 + 0 in total (QC-passed reads + QC-failed reads)
+#总共的reads数
+0 + 0 duplicates
+7536364 + 0 mapped (63.09%:-nan%)
+#总体上reads的匹配率
+11945742 + 0 paired in sequencing
+#有多少reads是属于paired reads
+5972871 + 0 read1
+#reads1中的reads数
+5972871 + 0 read2
+#reads2中的reads数
+6412042 + 0 properly paired (53.68%:-nan%)
+#完美匹配的reads数：比对到同一条参考序列，并且两条reads之间的距离符合设置的阈值
+6899708 + 0 with itself and mate mapped
+#paired reads中两条都比对到参考序列上的reads数
+636656 + 0 singletons (5.33%:-nan%)
+#单独一条匹配到参考序列上的reads数，和上一个相加，则是总的匹配上的reads数。
+469868 + 0 with mate mapped to a different chr
+#paired reads中两条分别比对到两条不同的参考序列的reads数
+243047 + 0 with mate mapped to a different chr (mapQ>=5)
+#同上一个，只是其中比对质量>=5的reads的数量
+```
