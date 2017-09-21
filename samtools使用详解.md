@@ -120,3 +120,55 @@ Options:
                Number of additional threads to use [0]
                指定线程数
 ```
+#### $\S$示例
+```
+$ samtools sort -O BAM -o abc.sort.bam abc.bam
+```
+
+## 3. `samtools merge`
+```
+Usage: samtools merge [-nurlf] [-h inh.sam] [-b <bamlist.fofn>] <out.bam> <in1.bam> [<in2.bam> ... <inN.bam>]
+将in1.bam等合并到out.bam文件中。
+Options:
+  -n         Input files are sorted by read name
+             输入文件按照read name排序
+  -r         Attach RG tag (inferred from file names)
+             附上RG标记
+  -u         Uncompressed BAM output
+             将BAM输出解压缩
+  -f         Overwrite the output BAM if exist
+             覆盖存在的BAM文件
+  -1         Compress level 1
+             最小压缩
+  -l INT     Compression level, from 0 to 9 [-1]
+             设置压缩水平
+  -R STR     Merge file in the specified region STR [all]
+             合并在特定region的文件
+  -h FILE    Copy the header in FILE to <out.bam> [in1.bam]
+             将FILE中的header复制到out.bam中
+  -c         Combine @RG headers with colliding IDs [alter IDs to be distinct]
+             合并@RG header
+  -p         Combine @PG headers with colliding IDs [alter IDs to be distinct]
+             合并@PG header
+  -s VALUE   Override random seed
+             重载随机seed
+  -b FILE    List of input BAM filenames, one per line [null]
+             输入BAM文件的列表，每行一个
+      --input-fmt-option OPT[=VAL]
+               Specify a single input file format option in the form
+               of OPTION or OPTION=VALUE
+               指定输入文件类型
+  -O, --output-fmt FORMAT[,OPT[=VAL]]...
+               Specify output format (SAM, BAM, CRAM)
+               指定输出文件类型
+      --output-fmt-option OPT[=VAL]
+               Specify a single output file format option in the form
+               of OPTION or OPTION=VALUE
+               指定单个输出文件类型
+      --reference FILE
+               Reference sequence FASTA FILE [null]
+               参考序列FASTA文件
+  -@, --threads INT
+               Number of additional threads to use [0]
+               设置线程数
+```
