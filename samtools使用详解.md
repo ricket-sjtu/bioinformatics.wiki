@@ -10,6 +10,40 @@
 - `samtools depth`：输出每个位点的测序深度，并输出到`stdout`；
 - `samtools mpileup`：输出突变位点的信息，保存为`vcf`或`bcf`
 
+#### 关于FLAG的十六进制和二进制表示
+```
+$ samtools flags
+
+About: Convert between textual and numeric flag representation
+Usage: samtools flags INT|STR[,...]
+
+Flags:
+	0x1	PAIRED        .. paired-end (or multiple-segment) sequencing technology
+                                 表示采用了PE测序技术，否则为SE技术
+	0x2	PROPER_PAIR   .. each segment properly aligned according to the aligner
+                                 根据比对结果，表明序列片段有正常的pairing
+	0x4	UNMAP         .. segment unmapped
+                                 比对结果说明片段没有比对到参考序列上
+	0x8	MUNMAP        .. next segment in the template unmapped
+                                 模板对应的Pair片段没有比对到参考序列上
+	0x10	REVERSE       .. SEQ is reverse complemented
+                                 序列与目标参考序列反向互补，说明是另一条链
+	0x20	MREVERSE      .. SEQ of the next segment in the template is reversed
+                                 配对序列是反向互补
+	0x40	READ1         .. the first segment in the template
+                                 是模板中的第一个片段
+	0x80	READ2         .. the last segment in the template
+                                 是模板中的最后一个片段
+	0x100	SECONDARY     .. secondary alignment
+
+	0x200	QCFAIL        .. not passing quality controls
+                                 比对没有达到mapping质量的要求
+	0x400	DUP           .. PCR or optical duplicate
+                                 是PCR复制的结果
+	0x800	SUPPLEMENTARY .. supplementary alignment
+                                 嵌合（chimeric）比对
+```
+
 ## 1. `samtools view`
 ```
 Usage: samtools view [options] <in.bam>|<in.sam> [region1 [...]]
@@ -356,3 +390,32 @@ SNP/INDEL genotype likelihoods options (effective with -g/-v):
 
 Notes: Assuming diploid individuals.假定是二倍体
 ```
+#### `samtools mpileup`生成的典型结果
+```
+scaffold_1      2841    A       11      ,,,...,....     BHIGDGIJ?FF
+scaffold_1      2842    C       12      ,$,,...,....^I. CFGEGEGGCFF+
+scaffold_1      2843    G       11      ,,...,.....     FDDDDCD?DD+
+scaffold_1      2844    G       11      ,,...,.....     FA?AAAA<AA+
+scaffold_1      2845    G       11      ,,...,.....     F656666166*
+scaffold_1      2846    A       11      ,,...,.....     (1.1111)11*
+scaffold_1      2847    A       11      ,,+9acggtgaag.+9ACGGTGAAT.+9ACGGTGAAG.+9ACGGTGAAG,+9acggtgaag.+9ACGGTGAAG.+9ACGGTGAAG.+9ACGGTGAAG.+9ACGGTGAAG.+9ACGGTGAAG       %.+....-..)
+scaffold_1      2848    N       11      agGGGgGGGGG     !!$!!!!!!!!
+scaffold_1      2849    A       11      c$,...,.....    !0000000000
+scaffold_1      2850    A       10      ,...,.....      353333333
+```
+文件一般包含6列，每一列的意义是：
+1. 参考序列
+2. 参考序列中的位置（坐标）
+3. 参考序列对应位置的核苷酸
+4. 比对上的reads的数量
+5. 比对的具体情况
+  * ","表示与参考序列的正链匹配
+  * "."表示与参考序列的负链匹配
+  * "[ATCGN]"表示在该位置上的碱基与参考序列的正链不匹配（mismatch）
+  * "[atcgn]"表示在该位置上的碱基与参考序列的负链不匹配（mismatch）
+  * "+[ATCGNatcgn]"表示在该位置插入了序列，大小写分别表示正链或者负链
+  * "-[ATCGNagcgn]"表示在该位置发生了DEL，大小写分别表示对应正链还是负链
+  * "^"表示一个read的开始，其后跟的ASCII码对应的是这个碱基的mappling质量的PHRED分值，再后面的才是这个位置的碱基
+  * "$"表示一个read的结束，修饰的是其前面的碱基
+  * "*"表示模糊（ambiguous）碱基
+6. 比对上的reads在该位置的mapping打分
