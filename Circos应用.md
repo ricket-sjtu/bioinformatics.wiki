@@ -1,6 +1,10 @@
 
 Circos是一款用PERL写就的强大的基因组分析的可视化工具，掌握其用法的重要性是不言而喻的。
 
+#### Circos的安装
+- 下载地址：http://circos.ca/software/download/circos/
+- Circos是Perl写就的，不需要安装，只需要下载一些Perl的必需模块，设置一些环境变量即可
+
 ## 1. Circos的配置文件
 首先，Circos的配置信息写在一个个独立的conf文件中，然后在`--conf FILE`中被FILE（通常为circos.conf）集中调用：
 ```
