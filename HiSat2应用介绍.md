@@ -1,5 +1,50 @@
 
 HiSat2是一款应用在RNA-Seq短序列比对的工具
+
+
+### `HiSat2-build`建立索引
+```
+HISAT2 version 2.1.0 by Daehwan Kim (infphilo@gmail.com, http://www.ccb.jhu.edu/people/infphilo)
+Usage: hisat2-build [options]* <reference_in> <ht2_index_base>
+    reference_in            comma-separated list of files with ref sequences
+                            以逗号分隔的参考序列文件的列表
+    hisat2_index_base       write ht2 data to files with this dir/basename
+                            输出的索引文件的`basename`
+Options:
+    -c                      reference sequences given on cmd line (as
+                            <reference_in>)
+                            输入的参考序列
+    --large-index           force generated index to be 'large', even if ref
+                            has fewer than 4 billion nucleotides
+                            强制要求产生的索引为`large`
+    -a/--noauto             disable automatic -p/--bmax/--dcv memory-fitting
+                            关闭-p/--bmax/--dcv等自动内存匹配
+    -p                      number of threads
+                            线程数
+    --bmax <int>            max bucket sz for blockwise suffix-array builder
+                            逐块后缀数组建立采用的最大bucket size
+    --bmaxdivn <int>        max bucket sz as divisor of ref len (default: 4)
+    --dcv <int>             diff-cover period for blockwise (default: 1024)
+    --nodc                  disable diff-cover (algorithm becomes quadratic)
+    -r/--noref              don't build .3/.4.ht2 (packed reference) portion
+    -3/--justref            just build .3/.4.ht2 (packed reference) portion
+    -o/--offrate <int>      SA is sampled every 2^offRate BWT chars (default: 5)
+    -t/--ftabchars <int>    # of chars consumed in initial lookup (default: 10)
+    --localoffrate <int>    SA (local) is sampled every 2^offRate BWT chars (default: 3)
+    --localftabchars <int>  # of chars consumed in initial lookup in a local index (default: 6)
+    --snp <path>            SNP file name
+    --haplotype <path>      haplotype file name
+    --ss <path>             Splice site file name
+    --exon <path>           Exon file name
+    --seed <int>            seed for random number generator
+    -q/--quiet              verbose output (for debugging)
+    -h/--help               print detailed description of tool and its options
+    --usage                 print this usage message
+    --version               print version information and quit
+```
+
+### HiSat2进行比对的参数设置
+
 ```
 HISAT2 version 2.1.0 by Daehwan Kim (infphilo@gmail.com, www.ccb.jhu.edu/people/infphilo)
 Usage: 
