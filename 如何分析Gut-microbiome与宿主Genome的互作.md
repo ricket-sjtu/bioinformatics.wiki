@@ -44,10 +44,14 @@
 ## 几篇研究文献
 
 ### 1. Nature Genetics 2016
-- Jan Bonder et al. The effect of host genetics on the gut microbiome. Nature Genetics 48, 1407-1412 (2016)
+- Jan Bonder et al. The effect of host genetics on the gut microbiome. *Nature Genetics* 48, 1407-1412 (2016)
 #### 实验设计
 **Population**
 - 1514 individuals from 3 Dutch cohorts
+  * __Discovery cohort__: LifeLines-DEEP cohort (984/1539 = 636 males + 903 females)
+  * __Replication cohort__
+    - __500FG cohort__ (425/534 = 237 males + 296 females)
+    - __MIBS-CO cohort__ (105/105 = 42 males and 63 females)
 
 **Data**
 - Germline genotyping
@@ -62,4 +66,7 @@
 - Microbial taxonomies (219 taxonomies)
 - Functional units
   * 636 MetaCyc pathways
-  * 661 Gene Ontoloty terms (2000 genes)  
+  * 661 Gene Ontoloty terms (2000 genes) 
+
+#### 研究方法
+ 
