@@ -70,4 +70,12 @@
   * 661 Gene Ontoloty terms (2000 genes) 
 
 #### 研究方法
+1. Quality control (QC) of Reads
+- `FastQC`, `Trimmomatic`
+- `bowtie2` Filters the reads belonging to the human host genomes (NCBI38)
+2. Microbial compositional profiling
+- `MetaPhlan 2.2`: 1M markers from > 7500 species
+3. Microbial compositional normalization
+- The taxonomy data were normalized using an arcsin square root transformation
+- Then corrected the normalized nonzero data for age, sex and read depth.
  
