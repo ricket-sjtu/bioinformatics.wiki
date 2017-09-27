@@ -48,7 +48,8 @@
 #### 实验设计
 **Population**
 - 1514 individuals from 3 Dutch cohorts
-  * __Discovery cohort__: LifeLines-DEEP cohort (984/1539 = 636 males + 903 females)
+  * __Discovery cohort__: 
+    - __LifeLines-DEEP cohort__ (984/1539 = 636 males + 903 females)
   * __Replication cohort__
     - __500FG cohort__ (425/534 = 237 males + 296 females)
     - __MIBS-CO cohort__ (105/105 = 42 males and 63 females)
