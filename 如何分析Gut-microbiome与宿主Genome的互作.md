@@ -39,4 +39,27 @@
 ### 菌株水平的遗传变异、基因表达分析
 在菌株水平上（Strain-level）上分析序列的变异（sequence variation）以及基因表达水平（expression level）
 
-常常不同的研究角度可能得出完全不同的结论，因而我们发现，微生物组的研究的可重复性相对较差。 
+常常不同的研究角度可能得出完全不同的结论，因而我们发现，微生物组的研究的可重复性相对较差。
+
+## 几篇研究文献
+
+### 1. Nature Genetics 2016
+- Jan Bonder et al. The effect of host genetics on the gut microbiome. Nature Genetics 48, 1407-1412 (2016)
+#### 实验设计
+**Population**
+- 1514 individuals from 3 Dutch cohorts
+
+**Data**
+- Germline genotyping
+  * 8M SNPs targeted sequencing (**explanatory variables**)
+- Gut mocrobiome shotgun sequencing
+
+**Covariates**
+- age
+- gender
+
+**Outcome**
+- Microbial taxonomies (219 taxonomies)
+- Functional units
+  * 636 MetaCyc pathways
+  * 661 Gene Ontoloty terms (2000 genes)  
