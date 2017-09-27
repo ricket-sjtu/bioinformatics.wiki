@@ -11,3 +11,23 @@
 | Changes in response to environment | Stable in response to the environment |
 | Highly mutable | Mutations are rare |
 | Generation time approx 30 min. | Generation time approx. 30 years | 
+
+## 微生物组单独分析（Microbiome analysis）
+
+如果单独对微生物组进行研究，一般的研究方案有：
+### 物种组成分析（taxonomic profiling）
+
+#### 多样性（Diversity）
+- **alpha diversity**: 针对单个样本，样本中包含的物种（品系）的数量；
+- **beta diversity**：不同样本微生物种群结构的差异
+
+#### 丰度（Abundance）
+特定物种微生物的丰度，绝对丰度（abstract abundance）或者相对丰度（relative abundance）
+
+### 功能构成分析（Functional profiling）
+针对微生物的功能进行分析
+
+### 菌株水平的遗传变异、基因表达分析
+在菌株水平上（Strain-level）上分析序列的变异（sequence variation）以及基因表达水平（expression level）
+
+常常不同的研究角度可能得出完全不同的结论，因而我们发现，微生物组的研究的可重复性相对较差。 
