@@ -27,6 +27,15 @@
 ### 功能构成分析（Functional profiling）
 针对微生物的功能进行分析
 
+#### 物种组成分析与功能分析的主要差异
+
+| Taxonomic profiling | Functional profiling |
+| --- | --- |
+| High variation among individuals | Less variation among individuals |
+| Spatial and temporal colonization dynamics | Results of microbial interactions |
+| Key microbes associated with health | Key functions associated with health |
+| Selection, evolution, succession | Diagnosis, prognosis |
+
 ### 菌株水平的遗传变异、基因表达分析
 在菌株水平上（Strain-level）上分析序列的变异（sequence variation）以及基因表达水平（expression level）
 
