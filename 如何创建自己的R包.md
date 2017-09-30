@@ -56,10 +56,82 @@ package.skeleton(name="mypkg", namespace.path=tmpdir, force=TRUE)
 ```
 
 ### 3. 编写`DESCRIPTION`文件
+```
+Package: mypkg
+Type: Package
+Title: What the package does (short line)
+Version: 0.1
+Date: 2017-10-21
+Author: Donald Duck
+Maintainer: Donald Duck <DonaldDuck@somewhere.org>
+Description: This is an example R package
+Depends: geepack, methods, yeastCC, org.Sc.sgd.db, LiquidAssociation
+License:  GPL (>= 2)
+```
 
 ### 4. 编写`NAMESPACE`文件
+```
+exportPattern("^[[:alpha:]]+")
+export("linmodEst")
+```
 
 ### 5. 在`man`目录中编写帮助文件`*.Rd`
+```
+\name{linmodEst} # 函数名
+\alias{linmodEst} # 函数别名
+%- Also NEED an '\alias' for EACH other topic documented here.
+\title{          # 帮助文档的题目
+Perform QR-decomposition regression
+}
+\description{ # 函数功能的描述
+An alternative way to perform linear regression y=bo + b1 *x
+}
+\usage{       # 用法
+linmodEst(x, y)
+}
+%- maybe also 'usage' for other objects documented here.
+\arguments{  # 参数列表
+  \item{x}{
+ is the design matrix
+}
+  \item{y}{
+ is a numerical vector that represents the outcome (response) variable
+}
+}
+\details{ # 函数详细用法的说明
+For numerical reasons it is not advisable to compute beta estimate using the above formula, it is better
+to use, e.g., a QR decomposition or any other numerically good way to solve a linear system of
+equations
+}
+\value{ #函数返回值
+ \item{coefficients}{The estimates of beta coefficients}
+ \item{vcov}{The covariane matrix of the beta coefficients}
+ \item{sigma}{The estimated residual variance}
+ \item{df}{The degree of freedom}
+}
+\references{ # 参考文献
+1. Donald Duck's paper here
+}
+\author{  # 作者
+Donald Duck
+}
+\note{ # 说明
+This is an example
+}
+
+
+\seealso{ # 相似函数
+lm
+}
+\examples{ # 示例
+data(mydata)
+design<-cbind(1, mydata$x)
+linmodEst(design, mydata$y)
+
+% Add one or more standard keywords, see file 'KEYWORDS' in the
+% R documentation directory.
+\keyword{QR-decomposition} # 关键词条
+```
 
 ### 6. 编写介绍R包的小短文（vignette）
 
