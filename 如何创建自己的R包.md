@@ -32,6 +32,40 @@ package.skeleton(name="mypkg", namespace.path=tmpdir, force=TRUE)
 
 ### 6. 编写介绍R包的小短文（vignette）
 
+一般来说，`vignette`可以用`Sweave`或者`knitr`编写`*.Rnw`文件，可以在\LaTex中嵌套R代码，运行后可生成pdf文件：
+```
+\documentclass{article}
+\usepackage{Sweave}
+\begin{document}
+Some content
+<<>>=
+my R code chunk
+data<-read.delim(”mydata.txt”)
+n<-nrow(data)
+@
+There are \Sexpr{n} observations.
+\end{document}
+```
+其中`<<>>=`与`@`之间可以嵌入R脚本，然后执行`Sweave()`或者`knit2pdf()`等函数可以转化为pdf文件。
+
+#### `<<>>`中包含的宏指令选项
+- `<<eval=TRUE/FALSE>>`：是否运行R脚本
+- `<<echo=TRUE/FALSE>>`：是否在latex和pdf中显示R脚本
+- `<<fig=TRUE/FALSE>>`：是否显示图形
+- `<<figname, fig=TRUE, includes=FALSE>>`
+
+#### `Sweave()`将`Rnw`转换为`pdf`
+```
+library(tools)
+Sys.setenv(PATH = paste(Sys.getenv("PATH"),"/usr/texbin", sep = ":"))
+cpwd<-getwd()
+setwd("./misc")
+Sweave("test.Rnw")
+texi2dvi("test.tex", pdf=TRUE)
+setwd(cpwd)
+```
+
+
 ### 7. 用`R CMD BUILD`建立和安装R包
 
 ### 8. 用`R CMD check`检查R包
