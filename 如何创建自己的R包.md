@@ -64,7 +64,7 @@ Sweave("test.Rnw")
 texi2dvi("test.tex", pdf=TRUE)
 setwd(cpwd)
 ```
-
+然后建立目录`misc/doc`，将`Rnw`文件和`pdf`文件拷贝到这个目录就可以了。
 
 ### 7. 用`R CMD BUILD`建立和安装R包
 
