@@ -69,3 +69,8 @@ setwd(cpwd)
 ### 7. 用`R CMD BUILD`建立和安装R包
 
 ### 8. 用`R CMD check`检查R包
+
+在最后，不要忘了运行：
+```
+sessionInfo()
+```
