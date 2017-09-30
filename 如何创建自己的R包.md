@@ -2,6 +2,26 @@
 R在我们的统计学分析和统计学工具的开发中的作用是不言而喻的，有时候我们需要将我们的一些工作、代码组织成一个R包，以便重复使用，那么，如何去创建自己的R包呢？这里，我们给出R包创建的几个关键步骤：
 
 ### 1. 准备好你的R函数以及示例的数据集（Prepare your R functions and the example data set）
+```
+# myfunctions.R
+linmodEst <- function(x, y) {
+	## compute QR-decomposition of x
+	qx <- qr(x)
+	## compute (x'x)^(-1) x'y
+	coef <- solve.qr(qx, y)
+	## degrees of freedom and standard deviation of residuals
+	df <- nrow(x)-ncol(x)
+	sigma2 <- sum((y - x%*%coef)^2)/df
+	## compute sigma^2 * (x'x)^-1
+	vcov <- sigma2 * chol2inv(qx$qr)
+	colnames(vcov) <- rownames(vcov) <- colnames(x)
+	ans<-list(coefficients = coef,
+	vcov = vcov,
+	sigma = sqrt(sigma2),
+	df = df)
+	return(ans)
+}
+```
 
 ### 2. 用函数`base::package.skeleton()`创建R包的基本结构（Build R package structure）
 一个标准的R包包含以下一些文件和目录：
