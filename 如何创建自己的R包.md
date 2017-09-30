@@ -13,6 +13,7 @@ R在我们的统计学分析和统计学工具的开发中的作用是不言而�
 - `data`目录存放数据集
 - `inst`目录存放一些杂项和类似`vignette`的东西
 - `src`目录存放一些用C或者其他语言编写的源代码
+#### $\S$创建R包`mypkg`
 ```
 tmpdir <- "tmp"
 if (file.exists(tmpdir)) unlink(tmpdir, recursive=TRUE)
