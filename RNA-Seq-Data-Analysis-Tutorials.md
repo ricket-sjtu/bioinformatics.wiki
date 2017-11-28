@@ -1,5 +1,14 @@
 
+Nowadays, RNA-seq technology plays a pivotal role in characterizing the transcriptome in a given sample. Quantification of gene/transcript expression, identification of novel transcripts, and detection of fusion transcripts are the three major applications of RNA-Seq.
+
+The RNA-seq data analysis can be grouped into three categories:
+- __Model-based approaches__ with both reference genome and transcriptome information.
+- __Semi-model approaches__ with only the reference genome information.
+- __Non-model approaches__ without reference genome and transcriptome information. 
+
 ## 1. ALIGNMENT: Short read mapping
+
+Accurate mapping of RNA-seq reads to the reference genome/transcriptome is the critical step for downstream analysis of transcript assembly, isoform detection, quantification and fusion detection. The running speed, sensitivity and specificity is the three essential metrics for the performance assessment.  
 
 ### 1.1 algorithms
 - Hash-based
@@ -8,7 +17,7 @@
 - Graph FM-index
 
 ### 1.2 Mapping tools
-Accurate mapping of RNA-seq reads to the reference genome/transcriptome is the critical step for downstream analysis of transcript assembly, isoform detection, quantification and fusion detection. The running speed, sensitivity and specificity is the three essential metrics for the performance assessment.  
+
 1. Bowtie2
 2. TopHat2
 3. HISAT2
