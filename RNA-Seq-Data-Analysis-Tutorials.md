@@ -81,4 +81,4 @@ To detect the transcript-level fusion events, we should have a look at both <u>t
 - Conesa A. et al. [A survey of best practices for RNA-seq data analysis](https://www.ncbi.nlm.nih.gov/pubmed/26813401). Genome Biol. 2016
 - Oshlack A. et al. [From RNA-seq reads to differential expression results](https://www.ncbi.nlm.nih.gov/pubmed/21176179). Genome Biol. 2010
 - Dobin A1 and Gingeras TR. [Mapping RNA-seq Reads with STAR](https://www.ncbi.nlm.nih.gov/pubmed/26334920). Curr Protoc Bioinformatics. 2015
-- 
+- Shailesh Kumar et al. [Comparative assessment of methods for the fusion transcripts detection from RNA-Seq data](https://www.nature.com/articles/srep21597). Sci Rep. 2016
