@@ -2,13 +2,13 @@
 ## 1. ALIGNMENT: Short read mapping
 
 ### 1.1 algorithms
-- 
-- HASH-based
+- Hash-based
 - Burrows-Wheeler-Transform (BWT)-based
 - FM-index
 - Graph FM-index
 
-### 1.2 tools
+### 1.2 Mapping tools
+Accurate mapping of RNA-seq reads to the reference genome/transcriptome is the critical step for downstream analysis of transcript assembly, isoform detection, quantification and fusion detection. The running speed, sensitivity and specificity is the three essential metrics for the performance assessment.  
 1. Bowtie2
 2. TopHat2
 3. HISAT2
@@ -46,6 +46,9 @@
 11. SAMseq
 12. Sleuth
 
+### 4. Fusion Detection
+To detect the transcript-level fusion events, we should have a look at both <ul>the paired-end reads that aberrantly cross different genomic regions</ul>, and also the <ul>single reads that span the fusion junction</ul>.  
+
 ## 4. WORKFLOW
 
 ### 4.0 PREPROCESSING
@@ -55,8 +58,9 @@
 
 ### 4.1 tuxedo
 - tophat2 + cufflinks + cuffdiff
-- hisat2 - Stringtie - ballgown
+- hisat2 + Stringtie + ballgown
 - bowtie2 + rsem + edgeR
+- Kallisto + sleuth
 
 ### 4.2 Genome/transcriptome datasets
 - [Homo_sapiens genome](ftp://ftp.ensembl.org/pub/release-90/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna_sm.toplevel.fa.gz)
@@ -75,3 +79,6 @@
 
 ## REFERENCE
 - Conesa A. et al. [A survey of best practices for RNA-seq data analysis](https://www.ncbi.nlm.nih.gov/pubmed/26813401). Genome Biol. 2016
+- Oshlack A. et al. [From RNA-seq reads to differential expression results](https://www.ncbi.nlm.nih.gov/pubmed/21176179). Genome Biol. 2010
+- Dobin A1 and Gingeras TR. [Mapping RNA-seq Reads with STAR](https://www.ncbi.nlm.nih.gov/pubmed/26334920). Curr Protoc Bioinformatics. 2015
+- 
