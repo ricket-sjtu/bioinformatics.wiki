@@ -72,3 +72,6 @@
 - [SRA](https://www.ncbi.nlm.nih.gov/sra)
 - Download the data: `prefetch -v SRR3126346`; `ascp`
 - `$ASPERA/bin/ascp -i /root/.aspera/connect/etc/asperaweb_id_dsa.putty -pQTk1 -l 300m dbtest@sra-download.ncbi.nlm.nih.gov:data/sracloud/srapub/SRR3126346 /root/ncbi/public/sra/SRR3126346.sra`
+
+## REFERENCE
+- Conesa A. et al. [A survey of best practices for RNA-seq data analysis](https://www.ncbi.nlm.nih.gov/pubmed/26813401). Genome Biol. 2016
