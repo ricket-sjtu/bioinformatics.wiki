@@ -47,7 +47,7 @@ Accurate mapping of RNA-seq reads to the reference genome/transcriptome is the c
 12. Sleuth
 
 ### 4. Fusion Detection
-To detect the transcript-level fusion events, we should have a look at both <ul>the paired-end reads that aberrantly cross different genomic regions</ul>, and also the <ul>single reads that span the fusion junction</ul>.  
+To detect the transcript-level fusion events, we should have a look at both <underline>the paired-end reads that aberrantly cross different genomic regions</underline>, and also the <underline>single reads that span the fusion junction</underline>.  
 
 ## 4. WORKFLOW
 
