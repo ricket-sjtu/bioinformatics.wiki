@@ -110,8 +110,9 @@ We can use two different scoring sytems:
 ## Hands-on Exercises
 1. Download the `uniprot` protein database.
 2. Use `makeblastdb` to build the index.
-3. Download the human protein encoding by the gene `` 
-
+3. Download the human protein encoding by the gene `human beta globin` 
+4. Run `blastp` and `psiblast` against the `uniprot` database using default parameters
+5. Change the scoring matrix, record the changes in the alignment results and interpret the results.
 
 ## Programming Exercises
 1. Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
