@@ -40,6 +40,16 @@ $$
 S' = \frac{\\lambda S - \ln K}{\ln 2}
 $$
 
+#### $p$-value
+The probability of finding at least one such HSP with raw score $S$ by chance, $p$-value can be computed using:
+$$
+p = K e^{-\lambda S} = 2^{-S'}
+$$
+Therefore:
+$$
+E = mn p
+$$
+
 ## Q\&A
 1. Why do we use the effective length instead of the raw length for the database size, $n$?
 2. What is the difference between raw score, $S$, and bit score, $S'$?
