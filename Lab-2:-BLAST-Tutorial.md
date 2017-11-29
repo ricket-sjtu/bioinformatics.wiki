@@ -73,14 +73,29 @@ We can use two different scoring sytems:
   * BLOSUM62: $K=0.13, \lambda=0.34$  
   * PAM250: $K=0.13, \lambda=0.80$
 
-## Hands-on Exercise
+
+### Running a `blast` program
+- Create the index for the target database using `makeblastdb`;
+- Choose the task program: `blastn`, `blastp`, `blastx`, `tblatx`, `psiblast` or `deltablast`;
+- Set the configuration for `match`, `mismatch`, `gap-open penalty`, `gap-extension penalty` or `scoring matrix`;
+- Set the `word` size;
+- Set the `E-value threshold`;
+- Set the `output format` and output numbers;
+
+## Hands-on Exercises
+1. Download the `uniprot` protein database.
+2. Use `makeblastdb` to build the index.
+3. Download the human protein encoding by the gene `` 
+
+
+## Programming Exercises
 1. Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
 2. Extend your algorithms to affine penalty. Have a look at the changes of the alignment results for different gap-open and gap-extension penalty scores.
 3. BLASTP Exercise
   * Download the protein sequence database of an arbitrary strain of E.coli.
-  * Build the index database for these proteins.
+  * Use `makeblastdb` to build the index database for these proteins.
   * Generate at random 100 amino acid sequences of length=60, based on the zero-order Markov model of the above proteome.
-  * Use BLASTP to conduct the queries against the database.
+  * Use `blastp` to conduct the queries against the database.
   * You can change the scoring matrix, the gap penalty, and also the other BLASTP parameters.
 4. Use one of the BLASTP result to illustrate the statistics behind the queries.  
 
