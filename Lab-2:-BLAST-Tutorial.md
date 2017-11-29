@@ -66,8 +66,24 @@ $$
 4. Can we compare the BLAST $E$-values of a same query against different databases?
 5. Are the $E$-values comparable for the same query and database, but with different scoring systems?
 6. How can I obtain the Karlin-Altschul parameters $K$ and $\lambda$ for any arbitrary scoring system?
+- Answer: `src/algo/blast/core/blast_stat.c`
+  * Compute $\lambda$ 
+```
+static double NlmKarlinLambdaNR(double* probs, Int4 d, Int4 low, Int4 high, double lambda0,
+                  double tolx, Int4 itmax, Int4 maxNewton, Int4 * itn );
+double Blast_KarlinLambdaNR(Blast_ScoreFreq* sfp, double initialLambdaGuess);
+```
+  * Compute the relative entropy, $H$:
+```
+static double BlastKarlinLtoH(Blast_ScoreFreq* sfp, double lambda);
+```
+  * Compute $K$:
+```
+static double BlastKarlinLHtoK(Blast_ScoreFreq* sfp, double lambda, double H)
+```
 7. For a protein-coding nucleotide sequence, should we use BLASTN or BLASTX with 6 different reading frames? Why?
 8. Do we have the rule-of-thumb for choosing the appropriate scoring matrix?
+9. What's the difference between identity, similarity and homology?
 
 ## Theoretical Exercise
 In a database with a size of 100,000 amino acids, we use BLASTP to identify a 100% alignment between the query peptide sequence __MVAETN__ and a database entry.
