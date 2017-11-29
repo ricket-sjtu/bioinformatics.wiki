@@ -1,6 +1,3 @@
-# Lab 2: BLAST Tutorial
-___
-
 Sequence alignment is the core of bioinformatics, and Smith-Waterman algorithm is the fundamental techniques in pairwise sequence alignment. However, when it comes to huge amount of data, the computational cost of this exact method can be overwhelming. BLAST, a heuristic realization of the algorithm, can balance between the sensitivity and the computatinal time.
 
 ### Karlin-Altschul Statistics
