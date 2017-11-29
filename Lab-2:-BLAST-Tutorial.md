@@ -9,15 +9,20 @@ E = Kmne^{-\lambda S}
 $$
 where
 - $S$ is the alignment __raw score__;
-- $K$ is the __Karlin-Altschul constant__ that can be computed theoretically depending only on the scoring system;
+- $K$ is the __Karlin-Altschul parameter__ that can be computed theoretically depending only on the scoring system;
 - $m$ is the __query length__;
 - $n$ is the __effective target database size__;
-- $\lambda$ is another __Karlin-Altschul parameter__ that depends on the scoring system by solving the equation:
+- $\lambda$ is another __Karlin-Altschul parameter__ that depends on the scoring system by solving the equation in ungapped alignment:
 $$
 \sum_{i,j} p_i p_j e^{-\lambda S_{ij}} = 1
-$$ 
+$$
+- The two parameters, $\lambda$ and $K$ for gapped alignments, can be priorly computed from simulation.
 
-
+## Bit score
+The bit score, or the normalized raw score, $S'$, can be computed as:
+$$
+S' = \frac{\\lambda S - \ln K}{\ln 2}
+$$
 
 
 ## Exercise
@@ -27,6 +32,8 @@ MVAETN
 |||||| 
 MVAETN
 ```
-- What is the probability that this alignment is evolutionarily correct, compared with the probability that this alignment occurs by chance? We can use two different scoring sytems:
-  * a BLOSUM62 matrix and 
-  * a PAM256 matrix? 
+- What is the probability that this alignment is evolutionarily related, compared with the probability that this alignment occurs by chance? 
+
+We can use two different scoring sytems:
+  * BLOSUM62: $K=0.13, \lambda=$  
+  * PAM256: $K=0.13, \lambda=$
