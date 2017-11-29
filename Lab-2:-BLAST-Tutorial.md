@@ -73,5 +73,16 @@ We can use two different scoring sytems:
   * BLOSUM62: $K=0.13, \lambda=0.34$  
   * PAM250: $K=0.13, \lambda=0.80$
 
+## Hands-on Exercise
+1. Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
+2. Extend your algorithms to affine penalty. Have a look at the changes of the alignment results for different gap-open and gap-extension penalty scores.
+3. BLASTP Exercise
+  * Download the protein sequence database of an arbitrary strain of E.coli.
+  * Build the index database for these proteins.
+  * Generate at random 100 amino acid sequences of length=60, based on the zero-order Markov model of the above proteome.
+  * Use BLASTP to conduct the queries against the database.
+  * You can change the scoring matrix, the gap penalty, and also the other BLASTP parameters.
+4. Use one of the BLASTP result to illustrate the statistics behind the queries.  
+
 ## REFERENCE
 - [The Statistics of Sequence Similarity Scores](https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html)
