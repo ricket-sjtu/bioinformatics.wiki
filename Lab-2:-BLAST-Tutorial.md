@@ -16,6 +16,14 @@ where
 $$
 \sum_{i,j} p_i p_j e^{-\lambda S_{ij}} = 1
 $$
+where $p_i$ and $p_j$ are the background probability of residue $i$ and $j$.
+
+The equation is inferred from how we obtain the scoring matrix:
+$$
+S_{ij} = \log \frac{q_{ij}}{p_i p_j}
+$$
+and we know that $\sum_{i,j} q_{ij} = 1$ where $q_{ij}$ is the observed frequency for the residue pair $i$ and $j$ in the high-scoring pairs (HSPs) for computing the scoring matrix.
+
 - The two parameters, $\lambda$ and $K$ for gapped alignments, can be priorly computed from simulation.
 
 #### Bit score
