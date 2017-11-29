@@ -3,7 +3,7 @@ Sequence alignment is the core of bioinformatics, and Smith-Waterman algorithm i
 ### Karlin-Altschul Statistics
 
 #### E-value
-E-value is the expect number of alignment that can reach a score of at least $S$ by chance under the current search space and scoring system:
+__E-value is the expect number of alignments that can reach a score of at least $S$ <u>by chance</u>__ under the current search space and scoring system:
 $$
 E = Kmne^{-\lambda S}
 $$
@@ -11,7 +11,7 @@ where
 - $S$ is the alignment __raw score__;
 - $K$ is the __Karlin-Altschul constant__ that can be computed theoretically depending only on the scoring system;
 - $m$ is the __query length__;
-- $n$ is the __target database size__;
+- $n$ is the __effective target database size__;
 - $\lambda$ is another __Karlin-Altschul parameter__ that depends on the scoring system by solving the equation:
 $$
 \sum_{i,j} p_i p_j e^{-\lambda S_{ij}} = 1
