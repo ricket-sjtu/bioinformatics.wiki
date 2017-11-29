@@ -3,8 +3,8 @@ Sequence alignment is the core of bioinformatics, and Smith-Waterman algorithm i
 ## BLAST algorithm
 This is simply called the __seed-and-extend__ strategy.
 1. Decompose the query sequence of length $m$ into a list of $m-w+1$ __word of size $w$__;
-2. Find the exact matches or nearly-exact matches (__hits__) in database of size $n$ with the threshold score of $T$；
-3. For each hit, extend the alignment in two directions to find alignment that score greater than the threshold $S$.
+2. __Seeding__: Find the exact matches or nearly-exact matches (__hits__) in database of size $n$ with the threshold score of $T$；
+3. __Extension__: For each hit, extend the alignment in two directions to find alignment that score greater than the threshold $S$.
 4. Output the alignments and also the statistics.
 
 
