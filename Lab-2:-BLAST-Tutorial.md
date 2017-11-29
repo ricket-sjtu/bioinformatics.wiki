@@ -44,5 +44,8 @@ MVAETN
 - What is the probability that this alignment is evolutionarily related, compared with the probability that this alignment occurs by chance? 
 
 We can use two different scoring sytems:
-  * BLOSUM62: $K=0.13, \lambda=$  
-  * PAM256: $K=0.13, \lambda=$
+  * BLOSUM62: $K=0.13, \lambda=0.34$  
+  * PAM250: $K=0.13, \lambda=0.80$
+
+## REFERENCE
+- [The Statistics of Sequence Similarity Scores](https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html)
