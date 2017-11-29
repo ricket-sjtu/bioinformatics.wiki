@@ -18,14 +18,23 @@ $$
 $$
 - The two parameters, $\lambda$ and $K$ for gapped alignments, can be priorly computed from simulation.
 
-## Bit score
+#### Bit score
 The bit score, or the normalized raw score, $S'$, can be computed as:
 $$
 S' = \frac{\\lambda S - \ln K}{\ln 2}
 $$
 
+## Q\&A
+1. Why do we use the effective length instead of the raw length for the database size, $n$?
+2. What is the difference between raw score, $S$, and bit score, $S'$?
+3. How to interpret the $E$-value and $P$-value, as well as their relationship?
+4. Can we compare the BLAST $E$-values of a same query against different databases?
+5. Are the $E$-values comparable for the same query and database, but with different scoring systems?
+6. How can I obtain the Karlin-Altschul parameters $K$ and $\lambda$ for any arbitrary scoring system?
+7. For a protein-coding nucleotide sequence, should we use BLASTN or BLASTX with 6 different reading frames? Why?
+8. Do we have the thumb-of-rule for choosing the appropriate scoring matrix?
 
-## Exercise
+## Theoretical Exercise
 In a database with a size of 100,000 amino acids, we use BLASTP to identify a 100% alignment between the query peptide sequence __MVAETN__ and a database entry.
 ```
 MVAETN
