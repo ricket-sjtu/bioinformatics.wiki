@@ -39,6 +39,15 @@ The bit score, or the normalized raw score, $S'$, can be computed as:
 $$
 S' = \frac{\\lambda S - \ln K}{\ln 2}
 $$
+Thus:
+$$
+E = mn2^{-S'}
+$$
+
+##### Example
+Comparing a protein sequence of length 250 residues to a database containing 1e9 residues, how many local alignments with normalized score $\ge$ 35 bits can one expect to find by chance? The search space size is
+approximately $2^8 \times 2^{30} = 2^{38}$, so $E \approx 2^{38}/2^{35} = 2^3 = 8$. And the number of
+alignments with score $\ge 45$ bits one can expect to find by chance is 0.008.
 
 #### $p$-value
 The probability of finding at least one such HSP with raw score $S$ by chance, $p$-value can be computed using:
