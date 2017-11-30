@@ -85,7 +85,7 @@ static double BlastKarlinLHtoK(Blast_ScoreFreq* sfp, double lambda, double H)
 8. Do we have the rule-of-thumb for choosing the appropriate scoring matrix?
 9. What's the difference between identity, similarity and homology?
 
-## Theoretical Exercise
+## $\S$Theoretical Exercise
 In a database with a size of 100,000 amino acids, we use BLASTP to identify a 100% alignment between the query peptide sequence __MVAETN__ and a database entry.
 ```
 MVAETN
@@ -98,14 +98,27 @@ We can use two different scoring sytems:
   * BLOSUM62: $K=0.13, \lambda=0.34$  
   * PAM250: $K=0.13, \lambda=0.80$
 
+## $\S$Web-based BLAST search
+### 2. `BLASTP` Query  
+  * Do a `BLASTP` on NCBI website with the following protein against `nr`, but limit the organism to `cetartiodactyla`  using default parameters:
+```
+>query1
+MASGPGGWLGPAFALRLLLAAVLQPVSAFRAEFSSESCRELGFSSNLLCSSCDLLGQFSL
+LQLDPDCRGCCQEEAQFETKKYVRGSDPVLKLLDDNGNIAEELSILKWNTDSVEEFLSEK
+LERI
+```
+  * This protein is from a camel. Can you describe and explain the results? Have a look at the MSA output.
+  * Change the `Compositional adjustments` parameter to `No adjustment`, what happens to the results? Why? You can read the help information after this checkbox.
+  * Have a look at the multiple sequence alignment, can you explain the results?
+  * Do a similar blastp vs `UniProtKB (UniProt)` with post filtering with Taxonomy again `cetartiodactyla`. Select and align all 8 proteins. Can you explain the differences? What do you think of the Bos mutus (Yak) sequence (L8IZ46_9CETA) and the second pig sequence (I3LH65_PIG)? Follow the ENSEMBL link in the UniProt entry of this pig sequence to view the genomic region and try to understand the problem.
 
-### Running a `blast` program
+### Running a standalone `blast` program
 - Create the index for the target database using `makeblastdb`;
 - Choose the task program: `blastn`, `blastp`, `blastx`, `tblatx`, `psiblast` or `deltablast`;
 - Set the configuration for `match`, `mismatch`, `gap-open penalty`, `gap-extension penalty` or `scoring matrix`;
 - Set the `word` size;
 - Set the `E-value threshold`;
-- Set the `output format` and the number of output results;
+- Set the `output format` and the number of output results
 
 ## <font color="blue">$\S$Standalone BLAST Exercises</font>
 1. Download the `uniprot` protein database.
