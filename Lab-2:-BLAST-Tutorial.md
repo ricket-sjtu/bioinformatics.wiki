@@ -86,6 +86,22 @@ static double BlastKarlinLHtoK(Blast_ScoreFreq* sfp, double lambda, double H)
 9. What's the difference between identity, similarity and homology?
 
 ## $\S$Theoretical Exercise
+
+### 1. Dynamic programming exercise
+You are running a cold-drink sales corporation, and you want to advertise on the web. There are two choices of ads you can run, and you’ve noticed that Style-C works best on cold days and Type-W works best on warm days. The anticipated amount of increased profit depends on the whether and the type of your choice of ad that day:
+
+| | Cold | Warm |
+| --- | --- | --- |
+| Type-C | +45 | +75 | 
+| Type-W | +30 | +100 |
+
+You have committed to running an ad every day. The cost of placing either a ad is $10 per day. 
+But the web charges you a fee of 25 every time you change which ad you are running.
+
+You are given a perfectly correct weather prediction for the next $n$ days. Design a dynamic programming
+algorithm to select which ad to run on each of the next $n$ days to maximize your profit. 
+
+### 2. Kalin-Altschul statistical exercise
 In a database with a size of 100,000 amino acids, we use BLASTP to identify a 100% alignment between the query peptide sequence __MVAETN__ and a database entry.
 ```
 MVAETN
