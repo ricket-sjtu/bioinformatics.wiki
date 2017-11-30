@@ -140,3 +140,6 @@ LERI
 
 ## REFERENCE
 - [The Statistics of Sequence Similarity Scores](https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html)
+- [NCBI BLAST scoring matrices](ftp://ftp.ncbi.nih.gov/blast/matrices/)
+- [NCBI BLAST source package](ftp://ftp.ncbi.nih.gov/blast/executives)
+- [NCBI BLAST database](ftp://ftp.ncbi.nih.gov/blast/db/)
