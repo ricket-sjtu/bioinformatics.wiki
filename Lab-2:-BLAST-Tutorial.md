@@ -76,6 +76,7 @@ $$
 - $M_{ij} = p(i \to j)$
 - Scale $M$ such that $\sum_i p_i M_{ii} = 0.01$
 - $S_{ij} = \text{round}(10\log_{10} \frac{M_{ij}}{p_j})$
+- $PAMn = PAM1^n$
 
 #### BLOSUM (BLOcks SUbstitution Matrix)
 - Based on comparisons of Blocks of sequences derived from the Blocks database
@@ -83,6 +84,11 @@ $$
 - BLOSUM matrices are derived from blocks whose alignment corresponds to the BLOSUM-matrix number (e.g. BLOSUM 62 is derived from Blocks containing >62\% identity in ungapped sequence alignment)
 - BLOSUM 62 is the default matrix for the standard protein BLAST program
 
+##### How to compute BLOSUM
+- Compute the background $p_i$ for each $i$;
+- Compute the probability $q_{ij}$ of each pair $i$ and $j$;
+- Compute the expected probability for each pair of $i$ and $j$: $p_{ii} = p_i^2$ and $p_{ij} = 2p_i p_j (i \neq j)$
+- $S_{ij} = \log_2 \frac{q_{ij}}{p_{ij}}/\lambda$
 
 ### Gap penalties
 - Linear gap penalty
