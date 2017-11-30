@@ -65,9 +65,14 @@ $$
 - For nucleotide sequences, 
 - For amino acid sequences, 
 
-#### () PAM
+#### PAM ()
 
-#### BLOSUM 
+#### BLOSUM (BLOcks SUbstitution Matrix)
+- Based on comparisons of Blocks of sequences derived from the Blocks database
+- The Blocks database contains multiply aligned ungapped segments corresponding to the most highly conserved regions of proteins (local alignment versus global alignment)
+- BLOSUM matrices are derived from blocks whose alignment corresponds to the BLOSUM-matrix number (e.g. BLOSUM 62 is derived from Blocks containing >62\% identity in ungapped sequence alignment)
+- BLOSUM 62 is the default matrix for the standard protein BLAST program
+
 
 ### Gap penalties
 - Linear gap penalty
@@ -168,19 +173,45 @@ LERI
 4. Run `blastp` and `psiblast` against the `uniprot` database using default parameters
 5. Change the scoring matrix, record the changes in the alignment results and interpret the results.
 
-## <font color="red">$\S$Programming Exercises</font>
-1. Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
-2. Extend your algorithms to affine penalty. Have a look at the changes of the alignment results for different gap-open and gap-extension penalty scores.
-3. BLASTP Exercise
-  * Download the protein sequence database of an arbitrary strain of E.coli.
-  * Use `makeblastdb` to build the index database for these proteins.
-  * Generate at random 100 amino acid sequences of length=60, based on the zero-order Markov model of the above proteome.
-  * Use `blastp` to conduct the queries against the database.
-  * You can change the scoring matrix, the gap penalty, and also the other BLASTP parameters.
-4. Use one of the BLASTP result to illustrate the statistics behind the queries.  
 
+## <font color="red">$\S$3 Programming Exercises</font>
+
+### 3.1 Smith-Waterman implementation
+Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
+
+### 3.2 Affine-gap penalty
+Extend your algorithms to affine penalty. Have a look at the changes of the alignment results for different gap-open and gap-extension penalty scores.
+
+### 3.3 BLASTP Exercise
+* Download the protein sequence database of an arbitrary strain of E.coli.
+* Use `makeblastdb` to build the index database for these proteins.
+* Generate at random 100 amino acid sequences of length=60, based on the zero-order Markov model of the above proteome.
+* Use `blastp` to conduct the queries against the database.
+* You can change the scoring matrix, the gap penalty, and also the other BLASTP parameters.
+
+### 3.4 Statistical interpretation 
+Use one of the BLASTP result to illustrate the statistics behind the queries.
+
+### 5. Compute the BLOSUM matrix
+One investigator has identified a form of extraterrestrial life which is of only 4 new amino acids, denoted $\{a,b,c,d\}$, and then obtain and sequence a sample of so-called ezProtein:
+```
+d	d	d	d	c	b	c	d	c	a	b	c
+d	d	d	d	c	c	b	a	c	a	a	c
+d	d	d	d	b	b	c	d	b	d	a	c
+d	d	d	d	c	a	c	d	c	b	b	b
+d	d	d	d	c	a	c	d	b	a	b	c
+d	d	d	d	c	b	b	d	c	d	b	c
+d	d	d	d	c	c	c	d	a	a	b	c
+d	d	d	d	b	a	c	d	c	b	b	c
+d	d	d	d	c	a	c	a	a	a	a	c
+d	d	d	d	c	b	c	d	c	d	b	c
+d	d	d	d	c	a	c	d	c	a	b	b
+d	d	d	d	c	a	c	a	c	b	b	c
+```
+Your task is to compute an ezBLOSUM scoring matrix from this sample.
 ## REFERENCE
 - [The Statistics of Sequence Similarity Scores](https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html)
 - [NCBI BLAST scoring matrices](ftp://ftp.ncbi.nih.gov/blast/matrices/)
 - [NCBI BLAST source package](ftp://ftp.ncbi.nih.gov/blast/executives)
 - [NCBI BLAST database](ftp://ftp.ncbi.nih.gov/blast/db/)
+- [NCBI BLAST help manual](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs)
