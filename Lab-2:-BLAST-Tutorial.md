@@ -98,7 +98,14 @@ You are running a cold-drink sales corporation, and you want to advertise on the
 You have committed to running an ad every day. The cost of placing either ad is <u>10 per day</u>, and the web charges you <u>25 every time</u> you change which ad you are running the day before.
 
 You are given a perfectly correct weather prediction for the next $n$ days. Design a dynamic programming
-algorithm to select which ad to run on each of the next $n$ days to maximize your profit. 
+algorithm to select which ad to run on each of the next $n$ days to maximize your profit.
+
+Here is an example if the predicted weather in the following 3 days are `WCW`:
+
+| Weather | WCW | WCW |
+| --- | --- | --- |
+| Ad | WCW | WWW |
+| Profit | 165 | 200 |
 
 ### 2. Kalin-Altschul statistical exercise
 In a database with a size of 100,000 amino acids, we use BLASTP to identify a 100% alignment between the query peptide sequence __MVAETN__ and a database entry.
