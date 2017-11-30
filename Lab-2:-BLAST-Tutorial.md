@@ -59,6 +59,20 @@ $$
 E = mn p
 $$
 
+## Scoring system
+
+### Subsitution matrix
+- For nucleotide sequences, 
+- For amino acid sequences, 
+
+#### () PAM
+
+#### BLOSUM 
+
+### Gap penalties
+- Linear gap penalty
+- Affine gap penalty
+
 ## Q\&A
 1. Why do we use the effective length instead of the raw length for the database size, $n$?
 2. What is the difference between raw score, $S$, and bit score, $S'$?
@@ -121,6 +135,11 @@ We can use two different scoring sytems:
   * PAM250: $K=0.13, \lambda=0.80$
 
 ## $\S$Web-based BLAST search
+### 1. `BLASTN` example
+```
+TTCGAGGGGCATGTTTGTTGCTATGAATGATAATAAAACAATGCTTTTTATTCCGGGGGCAACCAATTAAGTAATTC
+```
+
 ### 2. `BLASTP` Query  
   * Do a `BLASTP` on NCBI website with the following protein against `nr`, but limit the organism to `cetartiodactyla`  using default parameters:
 ```
