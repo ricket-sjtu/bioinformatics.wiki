@@ -225,6 +225,12 @@ d	d	d	d	c	a	c	d	c	a	b	b
 d	d	d	d	c	a	c	a	c	b	b	c
 ```
 Your task is to compute an ezBLOSUM scoring matrix from this sample.
+
+### 4.6 Extra
+Read the source code, answer the following questions:
+- How to compute the effective length of query and target database?
+- How to conduct the adjustment of the scoring matrix due to the composition of the sequences? 
+
 ## REFERENCE
 - [The Statistics of Sequence Similarity Scores](https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html)
 - [NCBI BLAST scoring matrices](ftp://ftp.ncbi.nih.gov/blast/matrices/)
