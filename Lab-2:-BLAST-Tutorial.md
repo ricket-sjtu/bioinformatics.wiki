@@ -120,9 +120,9 @@ static double BlastKarlinLHtoK(Blast_ScoreFreq* sfp, double lambda, double H)
 8. Do we have the rule-of-thumb for choosing the appropriate scoring matrix?
 9. What's the difference between identity, similarity and homology?
 
-## $\S$Theoretical Exercise
+## $\S$1 Theoretical Exercise
 
-### 1. Dynamic programming exercise
+### 1.1 Dynamic programming exercise
 You are running a cold-drink sales corporation, and you want to advertise on the web. There are two choices of ads you can run, and you’ve noticed that Style-C works best on cold days and Type-W works best on warm days. The anticipated amount of increased profit depends on the whether and the type of your choice of ad that day:
 
 | | Cold | Warm |
@@ -142,7 +142,7 @@ Here is an example if the predicted weather in the following 3 days are `WCW`:
 | Ad | WCW | WWW |
 | Profit | 165 | 200 |
 
-### 2. Kalin-Altschul statistical exercise
+### 1.2 Kalin-Altschul statistical exercise
 In a database with a size of 100,000 amino acids, we use BLASTP to identify a 100% alignment between the query peptide sequence __MVAETN__ and a database entry.
 ```
 MVAETN
@@ -155,13 +155,13 @@ We can use two different scoring sytems:
   * BLOSUM62: $K=0.13, \lambda=0.34$  
   * PAM250: $K=0.13, \lambda=0.80$
 
-## $\S$Web-based BLAST search
-### 1. `BLASTN` example
+## $\S$2 Web-based BLAST search
+### 2.1 `BLASTN` example
 ```
 TTCGAGGGGCATGTTTGTTGCTATGAATGATAATAAAACAATGCTTTTTATTCCGGGGGCAACCAATTAAGTAATTC
 ```
 
-### 2. `BLASTP` Query  
+### 2.2 `BLASTP` Query  
   * Do a `BLASTP` on NCBI website with the following protein against `nr`, but limit the organism to `cetartiodactyla`  using default parameters:
 ```
 >query1
@@ -182,33 +182,33 @@ LERI
 - Set the `E-value threshold`;
 - Set the `output format` and the number of output results
 
-## <font color="blue">$\S$Standalone BLAST Exercises</font>
-1. Download the `uniprot` protein database.
-2. Use `makeblastdb` to build the index.
-3. Download the human protein encoding by the gene `human beta globin` 
-4. Run `blastp` and `psiblast` against the `uniprot` database using default parameters
-5. Change the scoring matrix, record the changes in the alignment results and interpret the results.
+## <font color="blue">$\S$3 Standalone BLAST Exercises</font>
+- Download the `uniprot` protein database.
+- Use `makeblastdb` to build the index.
+- Download the human protein encoding by the gene `human beta globin` 
+- Run `blastp` and `psiblast` against the `uniprot` database using default parameters
+- Change the scoring matrix, record the changes in the alignment results and interpret the results.
 
 
-## <font color="red">$\S$3 Programming Exercises</font>
+## <font color="red">$\S$4 Programming Exercises</font>
 
-### 3.1 Smith-Waterman implementation
+### 4.1 Smith-Waterman implementation
 Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
 
-### 3.2 Affine-gap penalty
+### 4.2 Affine-gap penalty
 Extend your algorithms to affine penalty. Have a look at the changes of the alignment results for different gap-open and gap-extension penalty scores.
 
-### 3.3 BLASTP Exercise
+### 4.3 BLASTP Exercise
 * Download the protein sequence database of an arbitrary strain of E.coli.
 * Use `makeblastdb` to build the index database for these proteins.
 * Generate at random 100 amino acid sequences of length=10,20,30,60,100, respectively, based on the zero-order Markov model of the above proteome.
 * Use `blastp` to conduct the queries against the database.
 * You can change the scoring matrix, the gap penalty, and also the other BLASTP parameters.
 
-### 3.4 Statistical interpretation 
+### 4.4 Statistical interpretation 
 Use one of the BLASTP result to illustrate the statistics behind the queries.
 
-### 5. Compute the BLOSUM matrix
+### 4.5 Compute the BLOSUM matrix
 One investigator has identified a form of extraterrestrial life which is of only 4 new amino acids, denoted $\{a,b,c,d\}$, and then obtain and sequence a sample of so-called ezProtein:
 ```
 d	d	d	d	c	b	c	d	c	a	b	c
