@@ -91,8 +91,8 @@ $$
 - $S_{ij} = \log_2 \frac{q_{ij}}{p_{ij}}/\lambda$
 
 ### Gap penalties
-- Linear gap penalty
-- Affine gap penalty
+- Linear gap penalty: The penalty of contiguous gaps can be computed using $\ell \times \rho$, where $\ell$ is the length of the gap.
+- Affine gap penalty: The penalty of contiguous gaps can be computed using $\rho + \ell \times \phi$ where $\rho$ is the gap-open penalty and $\phi$ is the gap-extension penalty.
 
 ## Q\&A
 1. Why do we use the effective length instead of the raw length for the database size, $n$?
