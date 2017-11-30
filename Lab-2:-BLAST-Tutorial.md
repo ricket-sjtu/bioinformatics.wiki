@@ -34,6 +34,30 @@ and we know that $\sum_{i,j} q_{ij} = 1$ where $q_{ij}$ is the observed frequenc
 
 - The two parameters, $\lambda$ and $K$ for gapped alignments, can be priorly computed from simulation.
 
+#### Relative entropy
+The relative entropy ($H$) of a scoring matrix can conveniently capture the general behavior of the matrix. $H$ is the average number of bits (or nats) per position in an alignment:
+$$
+H = - \sum_{i=1}^{20} q_{ij} \lambda S_{ij}
+$$
+
+#### Sequence length correction
+In BLAST, we shoud use the effective length other than the raw length, since extension can not be conducted at either end of the sequences. Karlin-Altschul statistics provides a way to calculate just how long a sequence must be before it can produce an alignment with a significant Expect. This minimum length, l, is usually referred to as the expected HSP length:
+$$
+l = \ln(Kmn) / H
+$$
+and then the effective length for the query:
+$$
+m' = m - l
+$$
+and the database:
+$$
+n' = n - l * \text{number of sequences in the database}
+$$
+
+
+#### Sequence composition correction
+Since both the BLOSUM and PAM matrices are inferred from a set of empirical sequences, which may have very different amino-acid composition with the query and the database under investigation. Thus the scoring matrix shoulld be corrected for the composition of the sequences. 
+
 #### Bit score
 The bit score, or the normalized raw score, $S'$, can be computed as:
 $$
