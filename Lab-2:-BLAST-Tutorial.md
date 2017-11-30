@@ -65,11 +65,21 @@ $$
 - For nucleotide sequences, 
 - For amino acid sequences, 
 
-#### PAM ()
+#### PAM (Point-accepted mutations)
+- Inferred from global alignment by taking all the mutations in the sequences;
+- Based on evolution theory.
+- All the other PAM are extrapolated from PAM1 using the assumed Markov chain.
+
+##### How to compute PAM1
+- Compute $p_i$ all every amino acid, $i$;
+- Compute $p(i \to j)$ for every pair of $i$ and $j$;
+- $M_{ij} = p(i \to j)$
+- Scale $M$ such that $\sum_i p_i M_{ii} = 0.01$
+- $S_{ij} = \text{round}(10\log_{10} \frac{M_{ij}}{p_j})$
 
 #### BLOSUM (BLOcks SUbstitution Matrix)
 - Based on comparisons of Blocks of sequences derived from the Blocks database
-- The Blocks database contains multiply aligned ungapped segments corresponding to the most highly conserved regions of proteins (local alignment versus global alignment)
+- The Blocks database contains multiply aligned __ungapped segments__ corresponding to the most highly conserved regions of proteins (local alignment)
 - BLOSUM matrices are derived from blocks whose alignment corresponds to the BLOSUM-matrix number (e.g. BLOSUM 62 is derived from Blocks containing >62\% identity in ungapped sequence alignment)
 - BLOSUM 62 is the default matrix for the standard protein BLAST program
 
