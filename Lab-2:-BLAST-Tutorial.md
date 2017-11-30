@@ -105,16 +105,16 @@ We can use two different scoring sytems:
 - Set the configuration for `match`, `mismatch`, `gap-open penalty`, `gap-extension penalty` or `scoring matrix`;
 - Set the `word` size;
 - Set the `E-value threshold`;
-- Set the `output format` and output numbers;
+- Set the `output format` and the number of output results;
 
-## Hands-on Exercises
+## <font color="blue">$\S$Standalone BLAST Exercises</font>
 1. Download the `uniprot` protein database.
 2. Use `makeblastdb` to build the index.
 3. Download the human protein encoding by the gene `human beta globin` 
 4. Run `blastp` and `psiblast` against the `uniprot` database using default parameters
 5. Change the scoring matrix, record the changes in the alignment results and interpret the results.
 
-## Programming Exercises
+## <font color="red">$\S$Programming Exercises</font>
 1. Write Python program to conduct the classical Smith-Waterman algorithm and illustrate using an example of pairwise alignment between two DNA sequence files in FASTA format. If you change the setting for match, mismatch scores, and also the gap penalty, see what will happen to the alignment results.
 2. Extend your algorithms to affine penalty. Have a look at the changes of the alignment results for different gap-open and gap-extension penalty scores.
 3. BLASTP Exercise
