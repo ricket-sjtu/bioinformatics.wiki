@@ -74,7 +74,7 @@ $$
 - Compute $p_i$ all every amino acid, $i$;
 - Compute $p(i \to j)$ for every pair of $i$ and $j$;
 - $M_{ij} = p(i \to j)$
-- Scale $M$ such that $\sum_i p_i M_{ii} = 0.01$
+- Scale $M$ such that $\sum_i p_i (1 - M_{ii}) = 0.01$
 - $S_{ij} = \text{round}(10\log_{10} \frac{M_{ij}}{p_j})$
 - $PAMn = PAM1^n$
 
