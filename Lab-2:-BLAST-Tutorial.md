@@ -224,6 +224,9 @@ Extend your algorithms to affine penalty. Have a look at the changes of the alig
 
 ### 4.3 BLASTP Exercise
 * Download the protein sequence database of an arbitrary strain of E.coli.
+```
+curl -L -o ncbi-ecoli.faa.gz ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_protein.faa.gz
+```
 * Use `makeblastdb` to build the index database for these proteins.
 * Generate at random 100 amino acid sequences of length=10,20,30,60,100, respectively, based on the zero-order Markov model of the above proteome.
 * Use `blastp` to conduct the queries against the database.
