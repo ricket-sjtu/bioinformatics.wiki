@@ -196,7 +196,7 @@ LERI
   * This protein is from a camel. Can you describe and explain the results? Have a look at the MSA output.
   * Change the `Compositional adjustments` parameter to `No adjustment`, what happens to the results? Why? You can read the help information after this checkbox.
   * Have a look at the multiple sequence alignment, can you explain the results?
-  * Do a similar blastp vs `UniProtKB (UniProt)` without post filtering. Select and align all proteins. Can you explain the differences? What do you think of the Bos taurus sequence (A8YXY3) and the pig sequence (A1Z623)? Follow the ENSEMBL link in the UniProt entry of this pig sequence to view the genomic region and try to understand the problem.
+  * Do a similar blastp vs `UniProtKB (UniProt)` without post filtering. Select and align all proteins. Can you explain the differences? What do you think of the Bos taurus sequence (A8YXY3) and the pig sequence (A1Z623)?
 
 ### Running a standalone `blast` program
 - Create the index for the target database using `makeblastdb`;
