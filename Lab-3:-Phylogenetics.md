@@ -1,7 +1,11 @@
-
-## Subsittution models
+### Stationary distribution of the nucleotides
 $$
-\left( \begin{array}{cccc}
+\pi = (\pi_A, \pi_C, \pi_G, \pi_T)^T
+$$
+
+### Substitution models
+$$
+\rho = \left( \begin{array}{cccc}
 a & b & c & d\\\\
 e & f & g & h\\\\
 i & j & k & l\\\\
