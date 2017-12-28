@@ -20,6 +20,18 @@ The word counting methods analyze the frequency of oligonucleotides in the upstr
 In probabilistic approach, the model parameters are often estimated using Maximum-Likelihood principle or Bayesian inference. Many of the algorithms developed from the probabilistic approach are designed to find longer or more general motifs than are required for transcription factor binding sites. Therefore, they are more suitable for prokaryotic motif discovery. Unfortunately, these algorithms do not guarantee to finding global optima, since
 some local search methods (e.g. Gibbs sampling, Expectation-Maximization, or greedy algorithms) are employed,  which may converge to local optima.
 
+## Position Weighted Matrix
+For the $n$ $k$-mers, we can convert it into a PWM matrix:
+$$
+\mathbf{W} = \begin{bmatrix}
+w_{11} & \cdots & w_{1j} & \cdots & w_{1k}\\\\
+\vdots & \vdots & \vdots & \vdots & \vdots\\\\
+w_{i1} & \cdots & w_{ij} & \cdots & w_{ik}\\\\
+\vdots & \vdots & \vdots & \vdots & \vdots\\\\
+w_{m1} & \cdots & w_{mj} & \cdots & w_{mk}
+\end{bmatrix} 
+$$
+
 ## Algorithm 1: Naive consensus
 This algorithm finds a position weight matrix (PWM) motif in a set of input DNA sequences.
 - **Input**:
