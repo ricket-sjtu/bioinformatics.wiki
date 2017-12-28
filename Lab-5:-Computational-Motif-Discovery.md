@@ -18,3 +18,5 @@ The word counting methods analyze the frequency of oligonucleotides in the upstr
 
 In probabilistic approach, the model parameters are often estimated using Maximum-Likelihood principle or Bayesian inference. Many of the algorithms developed from the probabilistic approach are designed to find longer or more general motifs than are required for transcription factor binding sites. Therefore, they are more suitable for prokaryotic motif discovery. Unfortunately, these algorithms do not guarantee to finding global optima, since
 some local search methods (e.g. Gibbs sampling, EM or greedy algorithms) are employed,  which may converge to a local optima.
+
+## Algorithm 1: Na\"{i}ve consensus algorithm
