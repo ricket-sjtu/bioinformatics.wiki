@@ -31,6 +31,11 @@ w_{i1} & \cdots & w_{ij} & \cdots & w_{ik}\\\\
 w_{m1} & \cdots & w_{mj} & \cdots & w_{mk}
 \end{bmatrix} 
 $$
+where $m$ is the size of possible alphabets, while $w_{ij}$ is the probability of the alphabet $i$ at position $j$. Hence, the information content of the PWM is:
+$$
+I(\mathbf{W}) = -\sum_{j=1}^k \sum_{i=1}^m w_{ij} \log_2 \frac{w_{ij}}{q_i}
+$$
+where $q_i$ is the background probability of alphabet $i$.
 
 ## Algorithm 1: Naive consensus
 This algorithm finds a position weight matrix (PWM) motif in a set of input DNA sequences.
