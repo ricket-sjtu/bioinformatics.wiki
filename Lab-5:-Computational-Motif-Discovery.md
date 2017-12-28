@@ -19,7 +19,7 @@ The word counting methods analyze the frequency of oligonucleotides in the upstr
 In probabilistic approach, the model parameters are often estimated using Maximum-Likelihood principle or Bayesian inference. Many of the algorithms developed from the probabilistic approach are designed to find longer or more general motifs than are required for transcription factor binding sites. Therefore, they are more suitable for prokaryotic motif discovery. Unfortunately, these algorithms do not guarantee to finding global optima, since
 some local search methods (e.g. Gibbs sampling, Expectation-Maximization, or greedy algorithms) are employed,  which may converge to local optima.
 
-## Algorithm 1: Naive consensus algorithm
+## Algorithm 1: Naive consensus
 This algorithm finds a position weight matrix (PWM) motif in a set of input DNA sequences.
 - **Input**:
   * a set of sequences $S=\{s_1, s_2, \dots, s_n\}$ stored in a FASTA file;
@@ -32,6 +32,14 @@ This algorithm finds a position weight matrix (PWM) motif in a set of input DNA 
   * For $i=3,\dots,n$:
     - : For every $k$-mer $x_i$ (substring of $s_i$), add $x_i$ to each PWMs to obtain a new motif, and compute the information content of the corresponding PWM. Store the T highest scoring PWMs.
   * Output the T highest scoring PWMs as the final motif candidates.
+
+## Algorithm 2: Gibbs sampling
+**Procedure**:
+- Set $(x_1, \dots, x_n)$ as the random start positions for the motif in the input sequences. That is, $x_i \in [1, |s_i|-k+1]$
+- **For $i=1,\dots,n$**
+  * build the profile $\mathbf{Q}$ with $k$-mers starting at $(x_1, \dots, x_{i-1}, x_i, \dots, x_n)$
+  * update $x_i$ according to the profile probability distribution of $\mathbf{Q}$ in $s_i$
+- **Output** the start sites $(x_1, \dots, x_n)$
 
 ## $\S$Exercises
 1. Implement the above algorithms in C or Python.
