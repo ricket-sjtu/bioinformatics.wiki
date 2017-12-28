@@ -2,6 +2,7 @@
 This lab is to guide you through the implemention of Naive consensus algorithm and Gibbs sampling algorithm for computational motif detection.
 
 ## Introduction
+![](http://weblogo.berkeley.edu/img/cap_dna.png)
 Transcription factors (TFs) regulate the gene expression by activating or inhibiting the transcription machinery. Understanding the mechanisms underlying the gene expression is a major challenge in molecular biology. Therefore,
 identifying regulatory elements, especially the TFBSs becomes an essential task in transcripteomics research. 
 
@@ -43,7 +44,7 @@ This algorithm finds a position weight matrix (PWM) motif in a set of input DNA 
 
 ## $\S$Exercises
 1. Implement the above algorithms in C or Python.
-2. Run your programs on the following toy data, to identify the possible motifs in the set of sequences:
+2. Run your programs on the following toy data, to identify the possible motifs in the set of sequences using the parameters of $k=9$ and the background base distribution $q_A=q_T=0.35, q_C=q_G=0.15$:
   - (1) `course/advanced/lab5motif/bicoid.fa`
   - (2) `course/advanced/lab5motif/hunchback.fa`
   - (3) `course/advanced/lab5motif/kruppel.fa`
