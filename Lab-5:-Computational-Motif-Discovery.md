@@ -31,4 +31,14 @@ This algorithm finds a position weight matrix (PWM) motif in a set of input DNA 
   * For each pair of $k$-mers $x_1$ and $x_2$ from $s_1$ and $s_2$, compute the information content of the corresponding PWM. Store the $T$ highest PWMs.
   * For $i=3,\dots,n$:
     - : For every $k$-mer $x_i$ (substring of $s_i$), add $x_i$ to each PWMs to obtain a new motif, and compute the information content of the corresponding PWM. Store the T highest scoring PWMs.
-  * Output the T highest scoring PWMs as the final motif candidates. 
+  * Output the T highest scoring PWMs as the final motif candidates.
+
+## $\S$Exercises
+1. Implement the above algorithms in C or Python.
+2. Run your programs on the following toy data, to identify the possible motifs in the set of sequences:
+  - (1) `course/advanced/lab5motif/bicoid.fa`
+  - (2) `course/advanced/lab5motif/hunchback.fa`
+  - (3) `course/advanced/lab5motif/kruppel.fa`
+3. Use the [weblogo](http://weblogo.berkeley.edu/logo.cgi) to obtain the graphical representation of the above motifs.
+4. What is the difference between the above two algorithms, based on your results?
+5. Are there any drawbacks for the above approaches? If yes, can you figure out how to improve the algorithm?
