@@ -69,3 +69,13 @@ This algorithm finds a position weight matrix (PWM) motif in a set of input DNA 
 3. Use the [weblogo](http://weblogo.berkeley.edu/logo.cgi) to obtain the graphical representation of the above motifs.
 4. What is the difference between the above two algorithms, based on your results?
 5. Are there any drawbacks for the above approaches? If yes, can you figure out how to improve the algorithm?
+6. **Web-based MEME search** of the motifs on the above datasets
+  - Navigate to [MEME-Suite](http://meme-suite.org) and select MEME from the Motif Discovery section on the left
+  - Upload your masked sequence file
+  - Set the number of motifs to be found to 5
+  - Run the search
+  - View the HTML output
+7. **Extra exercise**
+  - Download [MEME-Suite](http://meme-suite.org/meme-software/4.12.0/meme_4.12.0.tar.gz)
+  - Unpack and Intall the suite, figure out how to use the tool for motif discovery.
+  - Read the accompanied reference article and also the source code, then comment on how expectation-maximization (EM) algorithm is used to find the motifs in a set of sequences.
