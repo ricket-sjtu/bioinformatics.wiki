@@ -25,9 +25,9 @@ For the $n$ $k$-mers, we can convert it into a PWM matrix:
 $$
 \mathbf{W} = \begin{bmatrix}
 w_{11} & \cdots & w_{1j} & \cdots & w_{1k}\\\\
-\vdots & \vdots & \vdots & \vdots & \vdots\\\\
+\vdots & \ddots & \vdots & \ddots & \vdots\\\\
 w_{i1} & \cdots & w_{ij} & \cdots & w_{ik}\\\\
-\vdots & \vdots & \vdots & \vdots & \vdots\\\\
+\vdots & \ddots & \vdots & \ddots & \vdots\\\\
 w_{m1} & \cdots & w_{mj} & \cdots & w_{mk}
 \end{bmatrix} 
 $$
