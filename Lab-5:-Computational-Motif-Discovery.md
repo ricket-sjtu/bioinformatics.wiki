@@ -1,5 +1,5 @@
 ## Objective
-This lab is to guide you through the using of Naive Bayes algorithm for computational motif detection.
+This lab is to guide you through the implemention of Naive consensus algorithm and Gibbs sampling algorithm for computational motif detection.
 
 ## Introduction
 Transcription factors (TFs) regulate the gene expression by activating or inhibiting the transcription machinery. Understanding the mechanisms underlying the gene expression is a major challenge in molecular biology. Therefore,
@@ -17,6 +17,18 @@ Algorithms to find regulatory elements can be categorized into two groups:
 The word counting methods analyze the frequency of oligonucleotides in the upstream regions of the genes of interest and use intelligent strategies to speed up counting and to detect significantly over-represented motifs. These methods then compile a common motif by grouping similar words. Word counting methods lead to a global solution as compared to the probabilistic methods and are appropriate for short motifs and are therefore useful for motif finding in eukaryotic genome where motifs are generally shorter than prokaryotes. These algorithms are a good choice for finding totally constrained motifs, i.e., all instances are identical. However, for typical motifs that often have several weakly conserved positions, word-based methods can be problematic and results often has to be post-processed. In addition, word-based methods also suffer from too many spurious discoveries.
 
 In probabilistic approach, the model parameters are often estimated using Maximum-Likelihood principle or Bayesian inference. Many of the algorithms developed from the probabilistic approach are designed to find longer or more general motifs than are required for transcription factor binding sites. Therefore, they are more suitable for prokaryotic motif discovery. Unfortunately, these algorithms do not guarantee to finding global optima, since
-some local search methods (e.g. Gibbs sampling, EM or greedy algorithms) are employed,  which may converge to a local optima.
+some local search methods (e.g. Gibbs sampling, Expectation-Maximization, or greedy algorithms) are employed,  which may converge to local optima.
 
-## Algorithm 1: Na\"{i}ve consensus algorithm
+## Algorithm 1: Naive consensus algorithm
+This algorithm finds a position weight matrix (PWM) motif in a set of input DNA sequences.
+- **Input**:
+  * a set of sequences $S=\{s_1, s_2, \dots, s_n\}$ stored in a FASTA file;
+  * the desired motif length, $k$
+  * number of motifs to report, $T$
+- **Output**:
+  * a set of motifs $M=\{m_1, m_2, \dots, m_T\}$, where $m_i$ is $n$ $k$-mers, each is the subsequence of $s$.
+- **Procedure**:
+  * For each pair of $k$-mers $x_1$ and $x_2$ from $s_1$ and $s_2$, compute the information content of the corresponding PWM. Store the $T$ highest PWMs.
+  * For $i=3,\dots,n$:
+    - : For every $k$-mer $x_i$ (substring of $s_i$), add $x_i$ to each PWMs to obtain a new motif, and compute the information content of the corresponding PWM. Store the T highest scoring PWMs.
+  * Output the T highest scoring PWMs as the final motif candidates. 
