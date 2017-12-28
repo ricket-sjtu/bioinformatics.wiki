@@ -37,9 +37,10 @@ This algorithm finds a position weight matrix (PWM) motif in a set of input DNA 
 ## Algorithm 2: Gibbs sampling
 **Procedure**:
 - Set $(x_1, \dots, x_n)$ as the random start positions for the motif in the input sequences. That is, $x_i \in [1, |s_i|-k+1]$
-- **For $i=1,\dots,n$**
-  * build the profile $\mathbf{Q}$ with $k$-mers starting at $(x_1, \dots, x_{i-1}, x_i, \dots, x_n)$
-  * update $x_i$ according to the profile probability distribution of $\mathbf{Q}$ in $s_i$
+- **Repeat until $(x_1, \dots, x_n)$ not change**
+  - **For $i=1,\dots,n$**
+    * build the profile $\mathbf{Q}$ with $k$-mers starting at $(x_1, \dots, x_{i-1}, x_i, \dots, x_n)$
+    * update $x_i$ according to the profile probability distribution of $\mathbf{Q}$ in $s_i$
 - **Output** the start sites $(x_1, \dots, x_n)$
 
 ## $\S$Exercises
