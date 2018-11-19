@@ -1,4 +1,10 @@
-Sequence alignment is the core of bioinformatics, and Smith-Waterman algorithm is the fundamental techniques in pairwise sequence alignment. However, when it comes to huge amount of data, the computational cost of this exact method can be overwhelming. BLAST, a heuristic realization of the algorithm, can balance between the sensitivity and the computatinal time.
+## Learning Goals
+1. Understanding the `heuristic` mechanism of the BLAST algorithm.
+2. Grasping the statistical background of the assessement of the alignment.
+3. Knowing the tricks in running BLAST (either Web-based, standalone).
+
+
+Sequence alignment is the core of bioinformatics, and Smith-Waterman algorithm is the fundamental techniques in pairwise sequence alignment. However, when it comes to huge amount of data, the time cost of this exact method can be overwhelming. BLAST, a heuristic approximation of the algorithm, can balance between the sensitivity and the computational speed.
 
 ## BLAST algorithm
 This is simply called the __seed-and-extend__ strategy.
@@ -54,7 +60,6 @@ and the database:
 $$
 n' = n - l * \text{number of sequences in the database}
 $$
-
 
 #### Sequence composition correction
 Since both the BLOSUM and PAM matrices are inferred from a set of empirical sequences, which may have very different amino-acid composition with the query and the database under investigation. Thus the scoring matrix shoulld be corrected for the composition of the sequences. 
@@ -182,6 +187,7 @@ We can use two different scoring sytems:
 
 ## $\S$2 Web-based BLAST search
 ### 2.1 `BLASTN` example
+Run `blastn` against the `nt` database.
 ```
 TTCGAGGGGCATGTTTGTTGCTATGAATGATAATAAAACAATGCTTTTTATTCCGGGGGCAACCAATTAAGTAATTC
 ```
