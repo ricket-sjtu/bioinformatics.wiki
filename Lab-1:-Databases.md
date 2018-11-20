@@ -45,8 +45,6 @@
 - ...
 
 #### HTTP: Request and Response
-![http](images/http.png)
-
 ### 1.4 Format definition　(内容格式的定义)
 - [DTD (Document type definition，文档类型定义)](https://en.wikipedia.org/wiki/Document_type_definition)：可以看做XML文件的模板，定义XMl文件的元素、元素属性、元素排列方式、元素包含的内容
 - [XSD (XML schema defintion，XML模式定义)](https://en.wikipedia.org/wiki/XML_Schema_(W3C))：XML文档元素的定义与描述方式。
@@ -57,7 +55,6 @@
 
 
 ## 2. [NCBI](https://www.ncbi.nlm.nih.gov) - National Center for Biotechnology Information
-![NCBI](images/ncbi.png)
 
 ### $\S$2.1 Basic NCBI Exercise
 
@@ -147,7 +144,6 @@ Fore more information, read the tutorial [`Bio.Entrez`](http://biopython.org/DIS
 
 
 ## 3. [Uniprot](https://www.uniprot.org) - Universal Protein Resource
-![UniProt](images/uniprot.png)
 
 ### $\S$3.1 Basic Uniprot Navigation
 1. What is the gene name of P00470?
@@ -177,7 +173,6 @@ Fore more information, read the tutorial [`Bio.Entrez`](http://biopython.org/DIS
 3. Why do you think this is the case?
 
 ## 4. Gene Ontology
-![Gene Ontology](images/go.png)
 
 ### 4.1 Ontology (什么是本体)
 - An ontology is a glossary of keywords arranged in a structured order or a network 
@@ -364,7 +359,7 @@ A GAF file is a tab-delimited file containing 17 fields including:
     each evidence code in the _Arabidopsis thaliana_ annotation file.
 
 
-#### <font color="red">Exercise E (Optional)</font>: Semantic similarity of GO Terms
+#### (<font color="red">Optional</font>)Exercise E: Semantic similarity of GO Terms
 
 This exercise will focus upon computing the semantic similarity between GO 
 terms, based on the either graph-based or information-theoretic metrics. The 
@@ -379,8 +374,7 @@ $(t_1, t_2)$.
 measure - the information content of the most informative common ancestor 
 of the two terms in question. 
 
-## 5. KEGG (Optional)
-![KEGG](images/kegg.png)
+## (<font color="red">Optional</red>)5. KEGG
 
 ### KEGG (Kyoto Encyclopedia of Genes and Genomes)
 - [KEGG](http://www.genome.jp/kegg/)
