@@ -1,5 +1,3 @@
-# Lab 1: Databases in Bioinformatics
-
 ## Learning Goals
 - Knowing where to obtain the data (resources) for Literatures, 
     Sequences, Annotations, etc.
