@@ -1,6 +1,6 @@
 # Lab 1: Databases in Bioinformatics
 
-## Goal of the lab
+## Learning Goals
 - Knowing where to obtain the data (resources) for Literatures, 
     Sequences, Annotations, etc.
 - Understanding the mechanism of the Web API for the above 
@@ -59,7 +59,7 @@
 ## 2. [NCBI](https://www.ncbi.nlm.nih.gov) - National Center for Biotechnology Information
 ![NCBI](images/ncbi.png)
 
-### 2.1 Basic Navigation
+### $\S$2.1 Basic NCBI Exercise
 
 #### (1) How many databases are in the NCBI?
 - Open [NCBI](https://www.ncbi.nlm.nih.gov);
@@ -149,7 +149,7 @@ Fore more information, read the tutorial [`Bio.Entrez`](http://biopython.org/DIS
 ## 3. [Uniprot](https://www.uniprot.org) - Universal Protein Resource
 ![UniProt](images/uniprot.png)
 
-### 3.1 Basic Navigation
+### $\S$3.1 Basic Uniprot Navigation
 1. What is the gene name of P00470?
 2. How does the gene name differ from the protein name?
 3. How many sequences are reported for this entry and what are their lengths?
@@ -158,7 +158,7 @@ Fore more information, read the tutorial [`Bio.Entrez`](http://biopython.org/DIS
 6. What type of annotation is this from?
 7. How many X-Ray structures are reported from PDBe?
 
-### 3.2 Functional annotation (Features) 
+### $\S$3.2 Functional annotation (Features) 
 1. How many diseases are annoated in P00470 and what is/are their name(s)?
 2. What annotations can you find at or overlapping residue 283?
 3. Are any of the annotations associated to a disease(s)?
@@ -171,8 +171,7 @@ Fore more information, read the tutorial [`Bio.Entrez`](http://biopython.org/DIS
 ### 3.3 Uniprot Proteins API
 - [Proteins API](https://www.uniprot.org/uniprot/)
 
-
-### 3.4 Advanced searching
+### $\S$3.4 Advanced searching
 1. Is there a way to look for related (orthologs) proteins of P00470?
 2. Which is the more consistent search?
 3. Why do you think this is the case?
@@ -265,7 +264,7 @@ restriction:hasColour someValuesFrom (blue)
   * RCA - Reviewed Computational Analysis
   * TAS - Traceable Author Statement
 
-### 4.4 Basic GO Query Exercise
+### $\S$4.4 Basic GO Query Exercise
 - Go to [http://www.geneontology.org/amigo/](http://www.geneontology.org/amigo/)
 - Search for __human Cytochrome c__ in __genes and gene products__
 - How many GO terms are associated with this protein? How many different 
@@ -273,7 +272,7 @@ restriction:hasColour someValuesFrom (blue)
 - Which association, in your opinion, has highest confidence? Why?
 
 
-### 4.5 GO Programming Exercise
+### $\S$4.5 GO Programming Exercise
 Here we will use the Python package - _GOATOOLS_ to query the GO. This 
 package can read the GO structure stored in OBO format, which is 
 available from the GO website. After loading this file, it is convenient 
@@ -380,7 +379,6 @@ $(t_1, t_2)$.
 measure - the information content of the most informative common ancestor 
 of the two terms in question. 
 
-
 ## 5. KEGG (Optional)
 ![KEGG](images/kegg.png)
 
@@ -479,7 +477,7 @@ chebi         - Chebi ID
 - text-message from `info`
 
 
-### 5.1 Basic Search
+### $\S$5.1 Basic Search
 
 KEGG PATHWAY is presented in a set of wiring diagrams of molecular 
 interactions, reactions and relations, which is the "heart" of KEGG. 
@@ -511,7 +509,7 @@ this search?
 - [Document](https://www.kegg.jp/kegg/rest/keggapi.html)
 - [KEGG API](https://rest.kegg.jp)
 
-### 5.3 Exercise
+### $\S$5.3 Exercise
 - [http://rest.kegg.jp/list/gn](http://rest.kegg.jp/list/gn) will list 
     the genomes/organisms within the KEGG database. What does the 
     triple-letter code `bha` stand for? And what about `ath`?
@@ -522,7 +520,7 @@ this search?
 - What is the role for the pathway map00030? Hint: [https://www.genome.jp/kegg-bin/show_pathway?map=map00030&show_description=show](https://www.genome.jp/kegg-bin/show_pathway?map=map00030&show_description=show)
 - List the connecting reactions and compounds for the above two pathways.
 
-#### 5.4 Programming Exercises
+#### $\S$5.4 Programming Exercises
 Write a python program to extract all the reactions and compounds to connect 
 all-pairs of pathways. 
 
@@ -542,7 +540,7 @@ SELECT <Attributes> FROM <Dataset> WHERE <Filter>;
 - `Attributes`: What information you want to have for the genes 
     of interest.
 
-### 6.2 Exercise
+### $\S$6.2 Exercise
 #### Basic search
 Let's start with a simple question: How many proteins in human have the 
 retinol binding domains (IPR002449). Retrieve the list of gene names and 
@@ -564,19 +562,7 @@ descriptions.
 
 ## 7. Other Databases
 - [UCSC Genome Browser](https://genome.ucsc.edu)
-
-![UCSC Genome Browser](images/ucsc_browser.png)
-
 - [PDB](https://www.rcsb.org/)
-
-![PDB](images/pdb.png)
-
 - [COSMIC](https://cancer.sanger.ac.uk/cosmic)
-
-![COSMIC](images/cosmic.png)
-
 - [TCGA](https://cancergenome.nih.gov/)
-
-![TCGA](images/tcga.png)
-
 - ...
