@@ -293,8 +293,10 @@ using the function `obo_parser.GODag()` from the package GOATOOLS.
   * Recursively find all the parent and child terms of the term 
     `GO:0048527`. Hint: use your solutions to the previous two 
     questions, with a recursive loop.
-  * How many GO terms have the word "growth" in their name?
+  * How many GO terms have the word "growth" in their name? Hint: 
+    Use `re.match` to find the terms.
   * What is the lowest common ancestor term of `GO:0048527` and `GO:0097178`?
+    Hint: Find the common parents (ancestors) with the deepest level.
   * Which GO terms regulate `GO:0007124` (pseudohyphal growth)? Hint: load 
     the relationship tags and look for terms which define regulation.
 
