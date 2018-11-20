@@ -285,7 +285,7 @@ the GOTerm class, which contains many useful attributes, including:
 - `GOTerm.children`: list of children terms;
 - `GOTerm.level`: shortest distance to the root node.
 
-#### Exercise A
+#### $\S$Exercise A
 - Download the GO basic file in OBO format (`go-basic.obo`), and load it 
 using the function `obo_parser.GODag()` from the package GOATOOLS.
 - Answer the following questions:
@@ -300,7 +300,7 @@ using the function `obo_parser.GODag()` from the package GOATOOLS.
   * Which GO terms regulate `GO:0007124` (pseudohyphal growth)? Hint: load 
     the relationship tags and look for terms which define regulation.
 
-#### Exercise B
+#### $\S$Exercise B
 The GOATOOLS package also includes functions to visualize the GO graphs. For 
 instance, it is possible to depict the location of a particular GO term in 
 the ontology using the method `GOTerm.draw_lineage()`.
@@ -311,7 +311,7 @@ the ontology using the method `GOTerm.draw_lineage()`.
     `GO:0038034` (signal transductional in absence of ligand)? This is 
     referred to as the lowest common ancestor.
 
-#### Exercise C
+#### $\S$Exercise C
 An alternative to GOATOOLS and OBO files is to retrieve information relating 
 to a specific term from a web service. One such service is the EMBL-EBI 
 QuickGO, which can provide descriptive information about GO terms in OBO-XML 
@@ -328,7 +328,7 @@ http://www.ebi.ac.uk/QuickGO/GTerm?id=<GO_ID>&format=oboxml
     dictionary returned by the function or create a visualization using 
     the Python package `visualisedictionary` to study the structure. 
 
-#### Exercise D: Retrieve GO Annotations
+#### $\S$Exercise D: Retrieve GO Annotations
 In this exercise, we will learn how to parse a GAF file (GO Annotation File) 
 downloaded from the [UniProt-GOA database](https://www.ebi.ac.uk/GOA/downloads) using an iterator from the BioPython package (`Bio.UniProt.GOA.gafiterator`):
 ```
@@ -359,7 +359,7 @@ A GAF file is a tab-delimited file containing 17 fields including:
     each evidence code in the _Arabidopsis thaliana_ annotation file.
 
 
-#### (<font color="red">Optional</font>)Exercise E: Semantic similarity of GO Terms
+#### (<font color="red">Optional</font>)$\S$Exercise E: Semantic similarity of GO Terms
 
 This exercise will focus upon computing the semantic similarity between GO 
 terms, based on the either graph-based or information-theoretic metrics. The 
