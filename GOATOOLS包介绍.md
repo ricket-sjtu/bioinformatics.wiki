@@ -13,17 +13,20 @@ g = GODag("go-basic.obo")
 ```
 The object `g` is a dictionary with key the GO term ID, and the value the `GOTerm` object containing the following 
 attributes:
-- `GOTerm.name`
-- `GOTerm.namespace`
-- `GOTerm.parents`
-- `GOTerm.children`
-- `GOTerm.level`
-- `GOTerm.depth`
+- `GOTerm.id`: string, the identifier of the ontology term.
+- `GOTerm.name`: string, the description of the ontology term.
+- `GOTerm.namespace`: string, BP, CC, or MF.
+- `GOTerm.parents`: a list containing all the parents (each parent is a GOTerm object)
+- `GOTerm.children`: a list containing all the children (each child is a GOTerm object).
+- `GOTerm.level`: int, the shortest distance from root node.
+- `GOTerm.depth`: int, the longest distance from root node.
+- `GOTerm.is_obsolete`: Bool, True or False
+- `GOTerm.alt_ids`: a list containing the alternative identifiers.
 
 All these attributes can be accessed using the following approach:
 ```
 for myterm in g.values():
-  print(myterm.name)
+  print(myterm.id, myterm.name)
 ```
 
 We can also include the following optional attributes:
