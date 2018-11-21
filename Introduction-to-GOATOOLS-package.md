@@ -6,7 +6,7 @@ the hierarchical structure. GOATOOLS is a python package for conducting such job
 pip install goatools
 ```
 
-## Load the OBO file
+## 2. Load the OBO file
 ```
 from goatools.obo_parser import GODag
 g = GODag("go-basic.obo")
@@ -28,14 +28,20 @@ All these attributes can be accessed using the following approach:
 for myterm in g.values():
   print(myterm.id, myterm.name)
 ```
-
 We can also include the following optional attributes:
 ```
 optional_attributes = ["def", "defn", "synonym", "relationship", "xref", "subset", "comment"]
 ```
-so we can include the optional attributes in the `GODag()` constructor:
+For example, we can include one of the optional attributes, `relationship` in the `GODag()` constructor:
 ```
 g = GODag("go.obo", optional_attr=["relationship"])
+for id in g.keys():
+  term = g.get(id)
+  rels = term.relationship.keys()
+  if "positively_regulates" in rels:
+    regulated = term.relationship["positively_regulates"]
+    for r in regulated:
+      print("{id1} ({name1}) (+)-> {id2} ({name2})".format(id1=id, name1=term.name, id2=r.id, name2=r.name))
 ```
 
 
