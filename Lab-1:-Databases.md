@@ -379,8 +379,7 @@ of the two terms in question.
 ### KEGG (Kyoto Encyclopedia of Genes and Genomes)
 - [KEGG](http://www.genome.jp/kegg/)
 - Integrated database of biological systems, genetic building blocks and chemical building blocks
-- Four major __components__ of KEGG:
-<img src="kegg/KEGG.png" />
+- Four major __components__ of KEGG
 
 ### KEGG API
 
