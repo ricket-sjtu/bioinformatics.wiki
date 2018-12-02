@@ -1,1 +1,1 @@
-Enjoy the de novo assemblers.
+Enjoy the journal towards the garden of bioinformatics.
