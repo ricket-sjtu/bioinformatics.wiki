@@ -45,8 +45,8 @@ reference genome, the size is $s$.
 ## Velvet Exercise
 
 ### Tools
-- `FastQC`:
-- `Trimmomatic` 
+- `FastQC`: [https://www.bioinformatics.babraham.ac.uk/projects/fastqc/](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+- `Trimmomatic`: [http://www.usadellab.org/cms/?page=trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic)
 - `Velvet`: [https://www.ebi.ac.uk/~zerbino/velvet/](https://www.ebi.ac.uk/~zerbino/velvet/)
 - `Bandage`: [https://rrwick.github.io/Bandage/](https://rrwick.github.io/Bandage/)
 
@@ -113,7 +113,7 @@ where
 - `-exp_cov`: expected coverage.
 - `-cov_cutoff`: coverage cutoff.
 
-#### $\S$Add your results to the spreadsheet
+#### $\S$Question 3: Add your results to the spreadsheet
 
 | Column | Where to find the value |
 | --- | --- |
@@ -123,7 +123,7 @@ where
 | Number of contigs | Look for `Final graph has NNN nodes` |
 | N50 contig size | Look for `n50 of NNNNN` |
 | Largest contig size | Look for `max NNNNN` |
-| Contig length sum | Look for `total NNNNNNN` | 
+| Contig length sum | Look for `total NNNNNNN` |
 
 #### $\S$Question 4: Effect of $K$ on assembly
 
@@ -153,7 +153,12 @@ comparison with your classmates, and see how $K$ affect the graph.
 You can refer to the [example](https://github.com/rrwick/Bandage/wiki/Effect-of-kmer-size) 
 from `Bandage` website on how $K$ can affect assembly graph.
 
-### 
+### $\S$Question 6: Optimal $K$
+
+Use `VelvetOptimiser` to choose the optimal `K` value, using the `N50` as the objective function.
+
+What is the optimal $k$ value? Under such $k$ value. Also, store the statistcs in this 
+`Velvet` run for the dataset.
 
 ## Conclusion
 Up to now, you have
