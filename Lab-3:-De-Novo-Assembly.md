@@ -22,6 +22,8 @@ reference genome, the size is $s$.
 	algorithm for sequence assembly?
 3. What is the time complexity for naive shortest common superstring and 
 	heuristic SCS algorithms? What about the space complexity?
+4. What are the differences between Eulerian and Hamiltonian paths in the 
+	two algorithms for short read assembly?
 
 ## Programming Exercises
 
