@@ -124,3 +124,43 @@ where
 | N50 contig size | Look for `n50 of NNNNN` |
 | Largest contig size | Look for `max NNNNN` |
 | Contig length sum | Look for `total NNNNNNN` | 
+
+#### $\S$Question 4: Effect of $K$ on assembly
+
+1. Use either R or Matplotlib to draw the scatterplot of `N50` versus different 
+	$K$ values.
+2. How does $K$ affect the other statistics of the assembly result? Which value 
+	of $K$, in your opinion, is doing the best job? Specify your reason.
+3. Let's examine the `stats.txt` file and look at the `short1_cov` column which is 
+	the $k$-mer coverage of each contig. What do you notice the distribution of 
+	the $k$-mer coverage (Hint: histogram)? What do the outliers correspond to?
+4. Have a look at the `contigs.fa` file, how many `N` letters occur in the assembly? 
+	What are they?
+
+### Visualize the assembly using `Bandage`
+
+The final graph used by `velvetg` is stored in the file `LastGraph`. The tool, 
+`Bandage`, can be used to view and explore the assembly graph.
+
+Use Bandage to load the `LastGraph` file, draw the graph and change the option 
+`Random colours` to `Colour by read depth`.
+
+#### $\S$Question 5: $K$ versus the assembly graph
+
+Since you and your classmates are running using different $K$ values, you can make 
+comparison with your classmates, and see how $K$ affect the graph.
+
+You can refer to the [example](https://github.com/rrwick/Bandage/wiki/Effect-of-kmer-size) 
+from `Bandage` website on how $K$ can affect assembly graph.
+
+### 
+
+## Conclusion
+Up to now, you have
+- known how the algorithms work for de novo genome assembly
+- known how to use `Velvet` to assemble a small genome from Illumina short reads
+- understood the role of $k$ in the assembly process
+- been able to relate the graph structure to the final contigs
+- realized the limitations of short read sequences w.r.t. genome assembly.
+
+Enjoy yourself with the assembly journey.
