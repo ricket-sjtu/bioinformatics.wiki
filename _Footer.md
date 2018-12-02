@@ -1,1 +1,1 @@
-Enjoy the journey towards the garden of bioinformatics.
+On the way to the garden of bioinformatics.
