@@ -63,9 +63,9 @@ This algorithm finds a position weight matrix (PWM) motif in a set of input DNA 
 ## $\S$Exercises
 1. Implement the above algorithms in C or Python.
 2. Run your programs on the following toy data, to identify the possible motifs in the set of sequences using the parameters of $k=9$ and the background base distribution $q_A=q_T=0.35, q_C=q_G=0.15$:
-  - (1) `course/advanced/lab5motif/bicoid.fa`
-  - (2) `course/advanced/lab5motif/hunchback.fa`
-  - (3) `course/advanced/lab5motif/kruppel.fa`
+  - (1) `course/bi462/lab5/bicoid.fa`
+  - (2) `course/bi462/lab5/hunchback.fa`
+  - (3) `course/bi462/lab5/kruppel.fa`
 3. Use the [weblogo](http://weblogo.berkeley.edu/logo.cgi) to obtain the graphical representation of the above motifs.
 4. What is the difference between the above two algorithms, based on your results?
 5. Are there any drawbacks for the above approaches? If yes, can you figure out how to improve the algorithm?
