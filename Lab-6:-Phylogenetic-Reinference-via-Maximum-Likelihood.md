@@ -6,6 +6,8 @@ After this lab, you will
 - Use `phyml` for conducting phylogenetic reinference
 - Draw trees using `figtree`.
 
+
+
 ## 1. PhyML Tutorial
 
 ### 1.1 Menu
@@ -121,7 +123,7 @@ to see the following `phyml` manual:
 - `--print_site_lnl`: print the likelihood for each site in file `*_phyml_lk.txt` (保存每个位点的似然值)
 - `--print_trace`: print each phylogeny during tree search process in file `*_phyml_trace.txt`
 
-## 3. Figtree
+## 3. Figtree tutorial
 
 ## 4. Exercises
 
@@ -132,8 +134,8 @@ to see the following `phyml` manual:
 #### Inferring phylogenies using maximum likelihood
 
 In this exercise we need to run PhyML twice in order to compare the effect of 
-- __estimating nucleotide frequencies from the used dataset__ versus
-- __optimizing the frequencies with a maximum likelihood approach__
+- __estimating nt frequencies from the used dataset__ versus
+- __optimizing the frequencies via maximum likelihood__
 
 1. __First run__: Set the model to `HKY85+Gamma`, estimating the transition/transversion 
 	(`ts/tv` ratio) and the `alpha` parameter of the Gamma distribution by 
@@ -193,13 +195,13 @@ method. Are the results compatible?
 
 ### 4.5 Exercise 5 - Command line
 
-Rewrite the command line for the above exercises.
+Rewrite the command lines for the above exercises.
 
-### 4.6 Exercsie 6 - Display the tree
+### 4.6 Exercise 6 - Display the tree
 
 Display the above trees in a nice and meaningful way using Figtree.
 
-### 4.7 Exercsie 7 - Create a pipeline for phylogenetic reinference
+### 4.7 (Extra)Exercsie 7 - Create a pipeline for phylogenetic reinference
 - MSA alignment is inferred with `MUSCLE`
 - FASTA files are converted into phylip format using `fasta2phylip`
 - Phylogenetic tree consutruction is performed using `GTR+Gamma`
